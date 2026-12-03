@@ -73,6 +73,7 @@
   <tr><th scope="row">Restore or subtract, both models</th><td>100 <small>/ 100</small></td></tr>
 </table>
 <p>On the larger model, at a well-chosen setting, the published SVD undo gets close to the original: the edit is mostly removed and sampled output is hard to tell apart from the original. It is never exact. On the smaller model it is far off. Only an undo that keeps a record of the edit is exact.</p>
+<p id="recheck">In late November I tested whether my choice of facts explained why some of my figures differed from the paper's. I reran the larger model on the paper's own selection: 62 edits, two from each of its 31 kinds of fact, with seven predictions committed before the run. Six held. At the two stronger settings, the share of edits whose first answer token went back to the original was close to the paper's, within the margin of error. At the lightest setting it stayed far below the paper's, about 10% against 54%, so the choice of facts does not explain that gap. As before, no edit was fully taken back: after the undo, none of the 62 matched the original model on every probe. Sixty-two edits is a small sample, and the log says so.</p>
 <p class="fine">The edits were made with the original authors' own code (Youssef et al., ICLR 2026). Full numbers, both settings and every correction are in the repository's log.</p>
         </div>
       </section>
@@ -83,6 +84,7 @@
   <li>Python, with PyTorch for the editors and a harness that tests without it.</li>
   <li>Any object with <code>generate</code>, <code>apply</code>, <code>revoke</code> and <code>config</code> methods plugs in as an editor.</li>
   <li>Every run records the git commit, config and library versions next to its results.</li>
+  <li>The harness tests run on every change, on two versions of Python.</li>
   <li>Small models run locally; larger ones run the same scripts on a rented GPU.</li>
 </ul>
 <p>The code and analysis were developed with Claude as a coding assistant, and the commits it co-wrote say so. I set the direction and review the work. The standards are in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>

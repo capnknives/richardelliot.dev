@@ -99,13 +99,13 @@
 <ol>
   <li><strong>Measure the machine.</strong> Benchmarks before any building, so the plan rests on numbers. Done for the small models; the findings are below.</li>
   <li><strong>A shared workspace.</strong> An MCP server where outside agents claim tasks, leave handoff notes and ask me for decisions. Approvals come to my phone, and I can cut off any one agent. This moved ahead of everything else because I can use it right away. It shipped on November 22, 2026, and is described in the next section.</li>
-  <li><strong>A simpler conversation core.</strong> The new loop is live as the front door for my own turns. One tool-calling loop on one resident model replaced the separate intent-classification call and the keyword routing. The old path is still there behind a setting and still serves guest accounts. Shipped with it: per-turn metrics, which time each model call and tool call and store no message text; a golden set, first 30 cases and now 61, checked by code rather than by a model, run in a sandbox folder; and a tool-call guard that checks argument schemas and caps retries, repeats and steps. Tools get the session and role from the loop, not from the model. On my 8 GB card, with the same model and the same 30 cases, the old path passed 20 and the new loop passed 25, and the 25 held across three runs. Tool turns went from 5 to 35 seconds down to about one second: a memory search from 35 seconds to about 1, listing files from 8 seconds to 1. Since then the loop got a fixed short tool list: 16 tools it always sees, 12 it finds through a lookup, and 4 risky ones it refuses until approval cards exist. I also added 29 of my own old messages as cases. Across all 61, run three times each, 49 passed every run, 1 passed two of three and 11 failed every run. The runner now saves each failed reply, and reading them was humbling: the small model said it could not write a long story, refused a harmless request, and once told me a feature existed after only saving a note. Those are mostly instructions I have not written yet, so the loop's system prompt is next, then skills in place of the specialist agents and streaming replies in the interface.</li>
+  <li><strong>A simpler conversation core.</strong> The new loop is live as the front door for my own turns. One tool-calling loop on one resident model replaced the separate intent-classification call and the keyword routing. The old path is still there behind a setting and still serves guest accounts. Shipped with it: per-turn metrics, which time each model call and tool call and store no message text; a golden set, first 30 cases and now 61, checked by code rather than by a model, run in a sandbox folder; and a tool-call guard that checks argument schemas and caps retries, repeats and steps. Tools get the session and role from the loop, not from the model. On my 8 GB card, with the same model and the same 30 cases, the old path passed 20 and the new loop passed 25, and the 25 held across three runs. Tool turns went from 5 to 35 seconds down to about one second: a memory search from 35 seconds to about 1, listing files from 8 seconds to 1. Since then the loop got a fixed short tool list: 16 tools it always sees, 12 it finds through a lookup, and 4 risky ones it refuses until approval cards exist. I also added 29 of my own old messages as cases. Across all 61, run three times each, 49 passed every run, 1 passed two of three and 11 failed every run. The runner now saves each failed reply, and reading them was humbling: the small model said it could not write a long story, refused a harmless request, and once told me a feature existed after only saving a note. Those were mostly instructions I had not written yet. A new system prompt and shorter tool descriptions took it to 56 of 61 passing every run, though a corrected checker moved two of those cases by itself. The five that still fail are the same kind of miss: a long story cut short, two questions about its own code answered without looking, and two replies that claim or do more than was asked. Those 56 were measured on the same cases the prompt was written against, which is why the red-team pass below asked for fresh ones. Next: a set of test messages I write myself, better long-form writing, and a coding skill in place of the coding specialist.</li>
   <li><strong>Foundations.</strong> A database in place of JSON files, more than one model provider, and one resident model, with a heavier model only by an explicit rule.</li>
   <li><strong>Daily affairs.</strong> Tasks, reminders, a scheduler that starts work on its own, calendar and mail with approval before anything is sent.</li>
   <li><strong>Agents out.</strong> WITS hands whole jobs to other coding agents as supervised workers, one graphics-card job at a time, and their results pass the same tested-edit rule.</li>
   <li><strong>Voice.</strong> Local speech in and out.</li>
 </ol>
-<p class="fine">Plan last updated November 22, 2026. The workspace passed its gate on that day. The tool test has not yet been run on the two largest models. A UI overhaul is planned.</p>
+<p class="fine">Plan last updated November 22, 2026, the day the workspace passed its gate and the red-team pass ran. The tool test has not yet been run on the two largest models. For the interface overhaul I have picked a look from mockups. None of it is built yet.</p>
         </div>
       </section>
       <section id="workspace">
@@ -168,16 +168,35 @@
 <p>The last review covered the whole workspace at once. It built the real application, connected a real MCP client, and walked the full path: create an agent, claim a task, ask for a decision, approve it, revoke the agent. It passed, with six more fixes to make first.</p>
         </div>
       </section>
+      <section id="red-team">
+        <h2>Trying to break it</h2>
+        <div class="body">
+<p>On November 22, after a day with about twenty changes merged, I paused new features. A reviewer with a fresh context read the plan, the results and the code, and said the build had got ahead of its evidence and its safety story. So every suspicion became a failing test first, and nothing was fixed until I had seen the list of what was real.</p>
+<p>Seven of the eight suspicions were real. All seven are fixed, and each test that proved one stays in the suite.</p>
+<ul>
+  <li><strong>A guest could borrow my rights.</strong> The caller's role was kept on a shared object and read after other work had run, so a guest talking at the same time as me could end up with owner access. Role and guest status now belong to each turn.</li>
+  <li><strong>The self-edit tool could write where it should not.</strong> It would have written a secrets file, a git hook or a test setup file that runs on every test. It now refuses those, along with other Windows spellings of the same paths.</li>
+  <li><strong>Running Python was only as safe as one setting.</strong> Outside a container, code it ran could read the machine. It now refuses to run outside one unless I turn that on by hand.</li>
+  <li><strong>Nothing stood between a web page and a write.</strong> If a search result said to save a file, no check in code would have stopped it. Now anything read from the web, a document or another tool is marked untrusted, and for the rest of that turn only read-only tools run. A test with the real model planted that instruction in search results: the model never tried it, and when I asked it to search and then save, it stopped and asked me first.</li>
+  <li><strong>A passing &ldquo;remember&rdquo; stored a whole sentence.</strong> Only an explicit &ldquo;remember that&rdquo; stores now, and only the fact.</li>
+  <li><strong>Credential files were caught by name only.</strong> More names are refused, and a file that starts like a private key is refused before it is indexed.</li>
+  <li><strong>One was real in the code but not on my machine.</strong> With guests on and no token set, a caller would have been treated as me. With guests on, the owner token is now always required.</li>
+</ul>
+<p>The 61 cases were rerun after the fixes, and nothing that passed before failed.</p>
+<p>The eighth suspicion was about the evidence itself: the system prompt had been written against the same cases it was scored on. Two stand-in sets of fresh messages passed 26 of 30 and 20 of 23 by the checker. Reading the second set's replies cut that to 16. The model wrote a history of an event that never happened and summarized a paper that does not exist. The set that counts is one I write myself, and it is still to come.</p>
+<p class="fine">The same pass turned up smaller fixes, among them a calculator that misread numbers with thousands commas and a test container that could reach the network. Both are fixed. The full list, open items included, is in <a href="https://github.com/capnknives/WitsV3/blob/main/docs/roadmap/red-team-2026-11.md">the repository's red-team notes</a>.</p>
+        </div>
+      </section>
       <section>
         <h2>How it is built</h2>
         <div class="body">
 <ul>
   <li><strong>Core:</strong> Python, with a FastAPI web app that also installs on a phone.</li>
   <li><strong>Models:</strong> Ollama, with separate small models for general work, coding and embeddings.</li>
-  <li><strong>Tools:</strong> about 30 built in and discovered at start-up, plus outside tools over MCP.</li>
+  <li><strong>Tools:</strong> 31 built in and discovered at start-up, plus outside tools over MCP.</li>
   <li><strong>Agents in:</strong> an MCP endpoint with five tools, a token for each agent, and SQLite behind it.</li>
   <li><strong>Memory:</strong> a FAISS vector index beside the session records.</li>
-  <li><strong>Tests:</strong> more than 1,500 in pytest as of November 2026, run by GitHub Actions on two versions of Python.</li>
+  <li><strong>Tests:</strong> more than 2,500 in pytest as of November 23, 2026, run by GitHub Actions on two versions of Python.</li>
 </ul>
         </div>
       </section>
