@@ -70,6 +70,13 @@
 <p>It is also the large project where I wrote the most code by hand. AI agents wrote much of the engine under my design and review, as on my other large projects, but here I wrote a good deal of specific code myself, because learning was the point. The standards every change is held to are in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
       </section>
+      <section id="harness">
+        <h2>Letting an agent play it</h2>
+        <div class="body">
+<p>While working on the game I built a harness so an AI coding agent can play it the way a person does. The agent types commands as a real player and gets back what the game printed, along with the function and the line of code that handled each command. A report like &ldquo;the room description is wrong&rdquo; arrives already pointing at the line to fix.</p>
+<p>It runs the game on a throwaway database, never a real save, and like the engine it uses only the standard library. Any agent that speaks MCP can connect to it. It ships with the open engine, with <a href="https://github.com/capnknives/riftforge-engine/blob/main/docs/VIEWPORT_HARNESS.md">a guide</a>.</p>
+        </div>
+      </section>
       <section>
         <h2>Why it is here</h2>
         <div class="body">
