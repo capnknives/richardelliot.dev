@@ -140,7 +140,9 @@ html {
   font-size: clamp(100%, 0.5rem + 0.55vw, 150%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-bottom: calc(var(--bar) + 1rem);
+  /* --dock is the command bar's measured height (it grows when its log is open), set by
+     assets/prompt.js; before that, the closed bar's height. */
+  scroll-padding-bottom: calc(var(--dock, calc(var(--bar) + env(safe-area-inset-bottom, 0px))) + 1rem);
 }
 
 body {
@@ -150,7 +152,7 @@ body {
   font-family: var(--text);
   font-size: 1.0625rem;
   line-height: 1.55;
-  padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--dock, calc(var(--bar) + env(safe-area-inset-bottom, 0px)));
   overflow-wrap: break-word;
 }
 
@@ -559,7 +561,9 @@ html.box {
 
 .corridor.flat .door-tags {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  /* Each column is wide enough for the longest door name ("Aquainspection", about 4.8em
+     of the label size below), so names never break mid-word; narrow screens get fewer columns. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(clamp(1.75rem, 3.6vw, 3rem) * 5)), 1fr));
   gap: 0.75rem;
 }
 
@@ -573,7 +577,7 @@ html.box {
   opacity: 1 !important;
   font-size: clamp(1.75rem, 3.6vw, 3rem) !important;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   text-shadow: none;
   border-top: 0.4rem solid var(--door);
   padding: 0.75rem 0 1rem;
@@ -788,7 +792,8 @@ html.box body::before {
 }
 
 .band-title {
-  font-size: clamp(3.5rem, 17.5vw, 14rem);
+  /* Same fit as .room-head h1: never wider than the column, so no name breaks mid-word. */
+  font-size: min(clamp(3.5rem, 17.5vw, 14rem), calc((100vw - 2 * var(--gutter) - 1rem) / var(--title-ems, 4.4)));
   font-weight: var(--w-title, 800);
   line-height: 0.8;
   color: var(--room);
@@ -1251,12 +1256,20 @@ html.box body::before {
 }
 
 .room-head h1 {
-  font-size: clamp(3.75rem, 19vw, 15rem);
+  /* As big as the window allows, but never wider than the column: --title-ems is the
+     title's width in em (set per room below for long names), so the word stays whole
+     instead of breaking mid-word. overflow-wrap is only the last resort, for the
+     fallback fonts or extreme zoom. */
+  font-size: min(clamp(3.75rem, 19vw, 15rem), calc((100vw - 2 * var(--gutter) - 1rem) / var(--title-ems, 4.4)));
   line-height: 0.8;
   color: var(--room);
   margin-left: -0.03em;
   overflow-wrap: anywhere;
 }
+
+/* "Aquainspection" is about 4.8em wide in the display face at weight 800. Set on the
+   project page's body and on its band on the front page. */
+[data-room="aquainspection"] { --title-ems: 5.1; }
 
 .room-head .lede {
   margin: clamp(1.25rem, 3.5vw, 2rem) 0 0;

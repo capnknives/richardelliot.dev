@@ -18,7 +18,7 @@ wall's server code and the workflows are not served.
 | `assets/cadence.css`, `assets/cadence.js`, `assets/cadence-words.js` | The Cadence tool (`tools/cadence.html`): a syllable counter for lyrics. `cadence.js` holds the spelling rules, the line-by-line reading and the click playback (anything in square brackets is never counted, and the page's instructions say so); `cadence-words.js` is a table of the common words the rules get wrong, derived from the CMU Pronouncing Dictionary (license in `assets/cadence-words.LICENSE.txt`). Loaded on that page only. The top half of `cadence.js` also runs in Node. |
 | `assets/trace.css`, `assets/trace.js` | The Trace tool (`tools/trace.html`): one message followed through the router of WITS (`capnknives/WitsV3`). `trace.js` ports the ordered checks of `classify_message()` in `agents/routing_classifier.py`, the tool gates of `agents/orchestrator_preflight.py`, the injection patterns and the PII patterns, with shortened phrase lists; it then draws the path. No model runs: where WITS would call one, the page says so and counts it. Loaded on that page only. The top half of `trace.js` also runs in Node. |
 | `assets/forget-me.css`, `assets/forget-me.js` | The Forget me tool (`tools/forget-me.html`): a small neural network and its training written out by hand, the weight field, and the two ways of taking a fact back. Loaded on that page only. The top half of the script also runs in Node (`require` it) for checking the numbers. |
-| `assets/feeder-match.css`, `assets/feeder-match.js` | The Feeder match tool (`tools/feeder-match.html`): a snake species and weight in, a feeder size, a schedule and a 30-day count out. `FEEDERS` (the size names and gram ranges) is a placeholder taken from one supplier's chart, to be replaced by the breeder's own; `SPECIES` holds the tapering share-of-body-weight curves, the hognose weight ladder and the schedules, for five species (corn snake, Florida kingsnake, Pueblan milk snake, Texas rat snake, western hognose). `ORDER` drives the request form under the ticket: today it only writes a message the buyer copies; setting `contactName`, `sms` or `prices` there adds a greeting, a "Text this request" link and an estimated total. Loaded on that page only. The top half of the script also runs in Node. |
+| `assets/feeder-match.css`, `assets/feeder-match.js` | The Feeder match tool (`tools/feeder-match.html`): a snake species and weight in, a feeder size, a schedule and a 30-day count out. `FEEDERS` (the size names and gram ranges) is a placeholder taken from one supplier's chart, to be replaced by the breeder's own; `SPECIES` holds the tapering share-of-body-weight curves, the hognose weight ladder and the schedules, for five species (corn snake, Florida kingsnake, Pueblan milk snake, Texas rat snake, western hognose). `ORDER` drives the request form under the ticket: it writes a message the buyer copies, and on a phone a "Text this request" link opens a new text with the message filled in, for the buyer to send to anyone; setting `contactName`, `sms` or `prices` there adds a greeting, sends that link straight to the supplier's number (and shows it on computers too) and adds an estimated total. Loaded on that page only. The top half of the script also runs in Node. |
 | `assets/pool-balance.css`, `assets/pool-balance.js` | The pool water balance tool (`tools/pool-balance.html`): its layout, the water chemistry, the dosing plan and the drawn pool wall. Loaded on that page only. |
 | `assets/site.css` | All styling. The front page is dark (`html.box`); each project is a world with its own color and mood, set by `data-room` on `<body>`, a `.band` or a `.door`. |
 | `assets/box.js` | Worlds (the headline starts in superposition and collapses into a numbered world; the number sets that world's constants, which drive the corridor, heading weight and spacing, and a page overlay), the branch map, and the Plain view switch. Loaded on every page for Plain view. |
@@ -194,12 +194,24 @@ python3 -m http.server 8000
 ## After changing a stylesheet or script
 
 Browsers keep `assets/site.css` and the scripts for a while. Each page links them with a version
-tag (`site.css?v=17`). When you change one of those files, raise the number in every HTML file so
-returning visitors get the new one:
+tag (`site.css?v=24`). When you change one of those files, raise the number in every HTML file so
+returning visitors get the new one. Every page uses the same number; the checks on each pull request
+fail if two numbers are mixed:
 
 ```bash
-grep -rl '?v=17' --include='*.html' . | xargs sed -i 's/?v=17/?v=18/g'
+grep -rl '?v=24' --include='*.html' . | xargs sed -i 's/?v=24/?v=25/g'
 ```
+
+## Checks on every pull request
+
+`.github/workflows/ci.yml` runs on each pull request and on every push to `main`. It checks the
+syntax of every script in `assets/`, runs the wall's tests (`node worker/test.mjs`), loads the tools'
+engines in Node (Cadence, Trace, Forget me, Feeder match), checks that nothing private would be
+published, and runs `.github/scripts/check-site.js`, which checks every page: the
+Content-Security-Policy tag is there, every inline script is one the policy allows (JSON-LD blocks
+must parse), all pages share one `?v=` number, and every same-site link points at a file and `#id`
+that exist. Run the page check yourself from the repository root with
+`node .github/scripts/check-site.js`.
 
 ## Screen sizes
 
