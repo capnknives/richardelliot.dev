@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=24">
+  <link rel="stylesheet" href="../assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="retractbench">
@@ -29,6 +29,7 @@
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
       <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -42,6 +43,14 @@
       <p class="lede">Can an edit to a language model be fully taken back?</p>
       <p class="actions"><a class="primary" href="https://github.com/capnknives/retractbench">Read the code on GitHub</a><a href="../tools/forget-me.html">Try the question on a model small enough to watch</a></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Researcher and lead. I set the protocol and review every change.</dd></div>
+      <div><dt>Stack</dt><dd>Python and PyTorch, on local and rented GPUs.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>An undo counts as exact only if all 11 probes match the untouched model.</dd></div>
+      <div><dt>Proof</dt><dd>Preliminary: the published undo was exact for 0 of 100 edits. The saved-record baseline, for all 100.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/capnknives/retractbench">Code on GitHub</a></dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -62,6 +71,34 @@
   <li>Probe once more and compare against step 1.</li>
 </ol>
 <p>For approximate undo methods it also runs a control: the same undo applied to a model that was never edited. That separates &ldquo;the undo left the edit behind&rdquo; from &ldquo;the undo changed the model by itself.&rdquo;</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 278" role="img" aria-labelledby="dg-rb-t dg-rb-d">
+  <title id="dg-rb-t">How retractbench tests an undo</title>
+  <desc id="dg-rb-d">The base model's answers to 11 probes are recorded. One copy is edited and the edit revoked; a control copy is never edited but gets the same undo. Both are probed again and compared with the record.</desc>
+  <defs><marker id="dg-rb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M180.0,48.0 C180.0,62.5 87.5,62.5 87.5,77.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M180.0,48.0 C180.0,62.5 272.5,62.5 272.5,77.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M87.5,124.0 L87.5,153.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M272.5,124.0 L272.5,153.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M87.5,200.0 C87.5,214.5 180.0,214.5 180.0,229.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M272.5,200.0 C272.5,214.5 180.0,214.5 180.0,229.0" marker-end="url(#dg-rb-a)"/>
+  <rect class="dg-node dg-key" x="2.0" y="2.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="21.0" text-anchor="middle">Base model</text>
+  <text class="dg-sub" x="180.0" y="37.0" text-anchor="middle">record answers to 11 probes</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="106.0" text-anchor="middle">Write the edit</text>
+  <rect class="dg-node" x="187.0" y="78.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="106.0" text-anchor="middle">Control: no edit</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="182.0" text-anchor="middle">Revoke the edit</text>
+  <rect class="dg-node" x="187.0" y="154.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="182.0" text-anchor="middle">Same undo anyway</text>
+  <rect class="dg-node dg-key" x="2.0" y="230.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="249.0" text-anchor="middle">Probe again</text>
+  <text class="dg-sub" x="180.0" y="265.0" text-anchor="middle">exact only if all 11 match the record</text>
+</svg>
+<figcaption>The control gets the same undo without an edit, so a change the undo makes by itself is not blamed on the edit.</figcaption>
+</figure>
         </div>
       </section>
       <section>
@@ -129,8 +166,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=24"></script>
-  <script src="../assets/prompt.js?v=24"></script>
-  <script src="../assets/backdrop.js?v=24"></script>
+  <script src="../assets/box.js?v=25"></script>
+  <script src="../assets/prompt.js?v=25"></script>
+  <script src="../assets/backdrop.js?v=25"></script>
 </body>
 </html>

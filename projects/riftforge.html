@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=24">
+  <link rel="stylesheet" href="../assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="riftforge">
@@ -29,6 +29,7 @@
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
       <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -43,12 +44,43 @@
       <p class="actions"><a class="primary" href="https://play.riftforge.me/client/">Play in your browser</a><a href="https://github.com/capnknives/riftforge-engine">Engine on GitHub</a><a href="https://play.riftforge.me/">Game site</a></p>
     </div>
 
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Designer and lead. I wrote a good deal of specific code by hand.</dd></div>
+      <div><dt>Stack</dt><dd>Python and asyncio, standard library only.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>No imports beyond what ships with Python.</dd></div>
+      <div><dt>Proof</dt><dd>A live alpha you can play, on an engine that is open source.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://play.riftforge.me/client/">Play</a> &middot; <a href="https://github.com/capnknives/riftforge-engine">Engine on GitHub</a></dd></div>
+    </dl>
+
     <div class="sheet">
       <section>
         <h2>The engine</h2>
         <div class="body">
 <p>Riftforge is a MUD engine: the server behind a multiplayer text game. It is written in pure Python on <code>asyncio</code> using only the standard library, with no frameworks and no third-party runtime dependencies.</p>
 <p>It supplies the reusable parts of a text world, such as travel, combat, an economy, planes and the gates between them. A game's own lore and writing live in a separate project that pins a tagged release of the engine.</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 202" role="img" aria-labelledby="dg-rf-t dg-rf-d">
+  <title id="dg-rf-t">Who talks to the Riftforge engine</title>
+  <desc id="dg-rf-d">Players connect from a browser or over telnet, and an AI agent connects through the MCP harness. Both type the same commands into one engine, written in Python asyncio with the standard library only. The world is saved and keeps running when players log off.</desc>
+  <defs><marker id="dg-rf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M87.5,48.0 C87.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-rf-a)"/>
+  <path class="dg-line" d="M272.5,48.0 C272.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-rf-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-rf-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="21.0" text-anchor="middle">Players</text>
+  <text class="dg-sub" x="87.5" y="37.0" text-anchor="middle">browser or telnet</text>
+  <rect class="dg-node" x="187.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="21.0" text-anchor="middle">AI agent</text>
+  <text class="dg-sub" x="272.5" y="37.0" text-anchor="middle">through the MCP harness</text>
+  <rect class="dg-node dg-key" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="97.0" text-anchor="middle">Engine</text>
+  <text class="dg-sub" x="180.0" y="113.0" text-anchor="middle">Python asyncio, standard library only</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">The world</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">saved, and running when you log off</text>
+</svg>
+<figcaption>Players and agents type the same commands. The harness runs on a throwaway database and shows which line of code answered.</figcaption>
+</figure>
         </div>
       </section>
       <section>
@@ -115,8 +147,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=24"></script>
-  <script src="../assets/prompt.js?v=24"></script>
-  <script src="../assets/backdrop.js?v=24"></script>
+  <script src="../assets/box.js?v=25"></script>
+  <script src="../assets/prompt.js?v=25"></script>
+  <script src="../assets/backdrop.js?v=25"></script>
 </body>
 </html>
