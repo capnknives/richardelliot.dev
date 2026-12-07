@@ -28,6 +28,7 @@
     <a class="name" href="../index.html">Richard Elliot</a>
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
+      <a href="../index.html#hire">Hire me</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -76,7 +77,7 @@
   <dt>Edits have to prove themselves.</dt>
   <dd>When WITS changes its own code, the change is written, the tests are run, and it is committed only if they pass. Otherwise the file goes back to its original bytes.</dd>
   <dt>Guests get less.</dt>
-  <dd>Family can join on the home network with an invite code. They get chat and a filtered set of tools: no file writes, no self-repair, no settings.</dd>
+  <dd>Guest accounts join with an invite code. They get chat and a filtered set of tools: no file writes, no self-repair, no settings.</dd>
 </dl>
         </div>
       </section>
@@ -86,7 +87,7 @@
 <p>In November 2026 I reviewed the whole codebase against what I want it to become. The list was not flattering, and it is the plan now.</p>
 <ul>
   <li><strong>One model backend.</strong> Ollama is the only real one.</li>
-  <li><strong>One shared secret.</strong> A single token guards every route. No scopes, and no way to cut off one client. The workspace changes this for outside agents: each gets its own token with its own limits, and I can revoke one without touching the rest.</li>
+  <li><strong>Access was all or nothing.</strong> One key opened everything, with no way to cut off a single client. The workspace was the first part built the other way: each outside agent gets its own key with its own limits, and I can revoke one without touching the rest.</li>
   <li><strong>Storage is JSON files.</strong> Fine for one user, unsafe once several agents write at once. The workspace is the first part on a real database, SQLite with migrations. The rest moves over in the foundations stage.</li>
   <li><strong>It only reacts.</strong> WITS acts when typed to. It has no calendar, mail, tasks or reminders.</li>
   <li><strong>Research code beside the hot path.</strong> About 6,000 lines of experiments live next to the code that answers messages.</li>
@@ -111,7 +112,7 @@
       <section id="workspace">
         <h2>The shared workspace</h2>
         <div class="body">
-<p>The first new piece is built and passed its gate on November 22, 2026. Other AI agents, on my laptop or anywhere on my private network, can connect to WITS and work on my projects alongside each other. They cannot do it quietly.</p>
+<p>The first new piece is built and passed its gate on November 22, 2026. Other AI agents on my own devices can connect to WITS and work on my projects alongside each other. They cannot do it quietly.</p>
 <dl class="choices">
   <dt>Five tools, and no more.</dt>
   <dd>Read a project's state, claim a task, leave a handoff note, link a pull request or a file, and ask me to decide something. None of them runs code or touches a file on my machine.</dd>
@@ -126,13 +127,13 @@
   <dt>Not on the internet.</dt>
   <dd>The endpoint is reachable only over a private network between my own devices. Nothing is opened to the outside.</dd>
 </dl>
-<p>The gate was a live test. An outside agent connected with its own token, claimed a task, left a handoff note and asked for a decision. I approved it from my phone over a private network. Then I revoked the token, and its access was cut immediately.</p>
+<p>The gate was a live test. An outside agent connected with its own token, claimed a task, left a handoff note and asked for a decision. I approved it from my phone. Then I revoked the token, and its access was cut immediately.</p>
         </div>
       </section>
       <section>
         <h2>What measuring found</h2>
         <div class="body">
-<p>The machine is a mid-range desktop: an RTX 3070 with 8 GB of video memory, a six-core i5-12400F and 32 GB of DDR4. Before building anything I had a benchmark written and ran every model I keep. One day of measuring changed the plan more than a week of reading would have.</p>
+<p>The machine is a mid-range desktop with a consumer graphics card that has 8 GB of video memory. Before building anything I had a benchmark written and ran every model I keep. One day of measuring changed the plan more than a week of reading would have.</p>
 <table class="figures">
   <caption>Tokens generated per second, warm, at an 8k context. Measured on my own machine, November 21, 2026.</caption>
   <tr><th scope="row">Small model, all of it on the graphics card</th><td>208</td></tr>
@@ -142,7 +143,7 @@
 </table>
 <ul>
   <li><strong>The context size was the biggest fix.</strong> Turn metrics showed the model loading with a 40,960-token context by default and spilling onto the CPU. Fixing it at 8,192 took a short reply from about 25 to 43 seconds down to about one second, before any redesign.</li>
-  <li><strong>A stick in the wrong slot cost a quarter.</strong> Three mismatched sticks sat with 8 GB on one memory channel and 24 GB on the other. Moving one balanced them, and both large models ran about 25% faster. It cost nothing.</li>
+  <li><strong>A stick in the wrong slot cost a quarter.</strong> Mismatched memory sticks left one memory channel with three times as much as the other. Moving one stick balanced them, and both large models ran about 25% faster. It cost nothing.</li>
   <li><strong>The readout was wrong.</strong> Ollama reported one large model as 82% on the graphics card. Its own log showed 3.8 GB on the card and 13.2 GB in system memory. I go by the log now.</li>
   <li><strong>A newer engine beat the convenient one.</strong> llama.cpp added a cache that keeps the busiest parts of a mixture-of-experts model on the graphics card. On this card it took the largest model from 36 to about 46. That is two short runs on one prompt, so I expect less in mixed use.</li>
   <li><strong>Fast is not the same as dependable.</strong> A second test replays 36 fixed tool-calling cases and scores them in code, with no model as judge. Among the small models, the most reliable got 89% right. The fastest answered in about a quarter of a second and got 75%.</li>
@@ -155,7 +156,7 @@
       <section id="second-review">
         <h2>What the second review caught</h2>
         <div class="body">
-<p>WITS is built the way I run all my larger projects: I set the design and the standards, and AI agents write much of the code under them. The standards have a page of their own, <a href="../how-i-work.html" data-exit="method">How I work</a>. One of them is that anything touching access gets a second, independent security review. Here is what that review did on this project.</p>
+<p>WITS is held to the same standards as all my larger projects, set out in <a href="../how-i-work.html" data-exit="method">How I work</a>. One of them is that anything touching access gets a second, independent security review. Here is what that review did on this project.</p>
 <p>It refused the first design contract for the workspace and listed seven security defects. One would have let an agent close tasks in a project it had no access to. Another left room for an agent to approve its own request. All seven were fixed before I would build on it.</p>
 <p>The token code got the same second review. It found no way for a token to leak. It did find that the test meant to prove a token never reaches the logs could not fail. The test was fixed, then shown to fail on a deliberate leak, before the change went in.</p>
 <p>The same review ran on every part that touches access. It kept finding real problems, which is the point of it.</p>
@@ -220,6 +221,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 

@@ -32,7 +32,7 @@
     },
     retractbench: {
       "probes,probe,grid": "Rows of probes, all at rest. Now and then a ripple runs through them and is taken back. Count them afterwards.",
-      "bench,table,results": "A table of results. The undo that kept a record scores 100 out of 100. The one that did not scores 0 and 1."
+      "bench,table,results": "A table of results, marked preliminary in pencil. The undo that kept a record scores 100 out of 100: that is the baseline. The one that did not scores 0 and 1."
     },
     storygecko: {
       "manuscript,pages,novella": "A novella, much corrected. It was the first thing StoryGecko ever read.",

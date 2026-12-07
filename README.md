@@ -144,9 +144,8 @@ planned next step.
 
 ## Contact
 
-The front page gives `hello@richardelliot.dev` under "Hire me" and "About", and the prompt answers
-`mail`. The address is a Name.com forward to a personal inbox, so there is no mailbox to check:
-if the forward is ever removed, take the address off the page.
+The front page gives `hello@richardelliot.dev` under "Hire me" and "About", every page's footer
+carries it, every page's navigation links to "Hire me", and the prompt answers `mail`. It is a forwarding address: if the forward is ever removed, take the address off the pages.
 
 ## Domain and HTTPS
 
