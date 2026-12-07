@@ -2,6 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>retractbench — Richard Elliot</title>
   <meta name="description" content="retractbench: an open benchmark that tests whether edits to a language model can be fully undone.">
@@ -18,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=21">
+  <link rel="stylesheet" href="../assets/site.css?v=26">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="retractbench">
@@ -27,6 +28,8 @@
     <a class="name" href="../index.html">Richard Elliot</a>
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
+      <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -40,6 +43,14 @@
       <p class="lede">Can an edit to a language model be fully taken back?</p>
       <p class="actions"><a class="primary" href="https://github.com/capnknives/retractbench">Read the code on GitHub</a><a href="../tools/forget-me.html">Try the question on a model small enough to watch</a></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Researcher and lead. I set the protocol and review every change.</dd></div>
+      <div><dt>Stack</dt><dd>Python and PyTorch, on local and rented GPUs.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>An undo counts as exact only if all 11 probes match the untouched model.</dd></div>
+      <div><dt>Proof</dt><dd>Preliminary: the published undo was exact for 0 of 100 edits. The saved-record baseline, for all 100.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/capnknives/retractbench">Code on GitHub</a></dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -60,18 +71,48 @@
   <li>Probe once more and compare against step 1.</li>
 </ol>
 <p>For approximate undo methods it also runs a control: the same undo applied to a model that was never edited. That separates &ldquo;the undo left the edit behind&rdquo; from &ldquo;the undo changed the model by itself.&rdquo;</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 278" role="img" aria-labelledby="dg-rb-t dg-rb-d">
+  <title id="dg-rb-t">How retractbench tests an undo</title>
+  <desc id="dg-rb-d">The base model's answers to 11 probes are recorded. One copy is edited and the edit revoked; a control copy is never edited but gets the same undo. Both are probed again and compared with the record.</desc>
+  <defs><marker id="dg-rb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M180.0,48.0 C180.0,62.5 87.5,62.5 87.5,77.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M180.0,48.0 C180.0,62.5 272.5,62.5 272.5,77.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M87.5,124.0 L87.5,153.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M272.5,124.0 L272.5,153.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M87.5,200.0 C87.5,214.5 180.0,214.5 180.0,229.0" marker-end="url(#dg-rb-a)"/>
+  <path class="dg-line" d="M272.5,200.0 C272.5,214.5 180.0,214.5 180.0,229.0" marker-end="url(#dg-rb-a)"/>
+  <rect class="dg-node dg-key" x="2.0" y="2.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="21.0" text-anchor="middle">Base model</text>
+  <text class="dg-sub" x="180.0" y="37.0" text-anchor="middle">record answers to 11 probes</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="106.0" text-anchor="middle">Write the edit</text>
+  <rect class="dg-node" x="187.0" y="78.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="106.0" text-anchor="middle">Control: no edit</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="182.0" text-anchor="middle">Revoke the edit</text>
+  <rect class="dg-node" x="187.0" y="154.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="182.0" text-anchor="middle">Same undo anyway</text>
+  <rect class="dg-node dg-key" x="2.0" y="230.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="249.0" text-anchor="middle">Probe again</text>
+  <text class="dg-sub" x="180.0" y="265.0" text-anchor="middle">exact only if all 11 match the record</text>
+</svg>
+<figcaption>The control gets the same undo without an edit, so a change the undo makes by itself is not blamed on the edit.</figcaption>
+</figure>
         </div>
       </section>
       <section>
         <h2>What it has found</h2>
         <div class="body">
 <table class="figures">
-  <caption>Edits where all 11 probes matched the original model after the undo, out of 100 CounterFact edits made with ROME. Results as of November 3, 2026.</caption>
+  <caption>Edits where all 11 probes matched the original model after the undo, out of 100 CounterFact edits made with ROME. Preliminary results as of November 3, 2026.</caption>
   <tr><th scope="row">SVD-truncation undo, Qwen2.5-7B</th><td>0 <small>/ 100</small></td></tr>
   <tr><th scope="row">SVD-truncation undo, Qwen2.5-1.5B</th><td>1 <small>/ 100</small></td></tr>
-  <tr><th scope="row">Restore or subtract, both models</th><td>100 <small>/ 100</small></td></tr>
+  <tr><th scope="row">Restore or subtract (the baseline), both models</th><td>100 <small>/ 100</small></td></tr>
 </table>
 <p>On the larger model, at a well-chosen setting, the published SVD undo gets close to the original: the edit is mostly removed and sampled output is hard to tell apart from the original. It is never exact. On the smaller model it is far off. Only an undo that keeps a record of the edit is exact.</p>
+<p id="recheck">In late November I tested whether my choice of facts explained why some of my figures differed from the paper's. I reran the larger model on the paper's own selection: 62 edits, two from each of its 31 kinds of fact, with seven predictions committed before the run. Six held. At the two stronger settings, the share of edits whose first answer token went back to the original was close to the paper's, within the margin of error. At the lightest setting it stayed far below the paper's, about 10% against 54%, so the choice of facts does not explain that gap. As before, no edit was fully taken back: after the undo, none of the 62 matched the original model on every probe. Sixty-two edits is a small sample, and the log says so.</p>
+<p class="fine" id="status">Status, December 2026: these results are preliminary. The gap against the paper at the lightest setting on the larger model is still open, and I don't yet know what causes it. On December 6 I remade the same 62 edits with the PyTorch and NumPy versions the paper's authors list, and the edits came out the same size, so those library versions are ruled out. A full write-up is coming. On December 4 the code was independently reviewed (AI-assisted), and I merged the fixes for what held up. No past result was changed or re-run.</p>
 <p class="fine">The edits were made with the original authors' own code (Youssef et al., ICLR 2026). Full numbers, both settings and every correction are in the repository's log.</p>
         </div>
       </section>
@@ -82,8 +123,10 @@
   <li>Python, with PyTorch for the editors and a harness that tests without it.</li>
   <li>Any object with <code>generate</code>, <code>apply</code>, <code>revoke</code> and <code>config</code> methods plugs in as an editor.</li>
   <li>Every run records the git commit, config and library versions next to its results.</li>
+  <li>The harness tests run on every change, on two versions of Python.</li>
   <li>Small models run locally; larger ones run the same scripts on a rented GPU.</li>
 </ul>
+<p>The code and analysis were developed with Claude as a coding assistant, and the commits it co-wrote say so. I set the direction and review the work. The standards are in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
       </section>
       <section>
@@ -102,6 +145,7 @@
         <li data-room="aquainspection"><a href="aquainspection.html" data-exit="aquainspection">Aquainspection</a></li>
         <li data-room="riftforge"><a href="riftforge.html" data-exit="riftforge">Riftforge</a></li>
         <li data-room="wits"><a href="wits.html" data-exit="wits">WITS</a></li>
+        <li data-room="method"><a href="../how-i-work.html" data-exit="method">How I work</a></li>
         <li data-room="tools"><a href="../tools/index.html" data-exit="tools">Side doors</a></li>
       </ul>
     </nav>
@@ -110,6 +154,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 
@@ -121,8 +166,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=21"></script>
-  <script src="../assets/prompt.js?v=21"></script>
-  <script src="../assets/backdrop.js?v=21"></script>
+  <script src="../assets/box.js?v=26"></script>
+  <script src="../assets/prompt.js?v=26"></script>
+  <script src="../assets/backdrop.js?v=26"></script>
 </body>
 </html>

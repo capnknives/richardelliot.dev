@@ -2,33 +2,39 @@
 
 Richard Elliot's portfolio, served by GitHub Pages at https://richardelliot.dev.
 Plain HTML, CSS and a little JavaScript: no framework, no libraries and no build step. Edit a
-file, push to `main`, and it is live.
+file, push to `main`, and the "Publish site" workflow puts it live (free: GitHub Actions costs
+nothing on public repositories). Only the pages and their files are published; this README, the
+wall's server code and the workflows are not served.
 
 ## What is where
 
 | Path | What |
 | --- | --- |
 | `index.html` | Front page: the inside of the box (headline), the 3D corridor whose doors are links, the world bar (number, constants, jump), a band per project, side doors (small tools), hire me, the workshop, beliefs, working rules, the record, about. |
-| `projects/*.html` | One page per project: retractbench, StoryGecko, Aquainspection, Riftforge, WITS. StoryGecko and WITS are full case studies (where it came from, how work moves through it, decisions and what they cost, what testing or review found). Their facts come from each project's own repository (build log, roadmap, README): recheck them there before changing a number. No screenshots of the private apps. |
+| `projects/*.html` | One page per project: retractbench, StoryGecko, Aquainspection, Riftforge, WITS. Each opens with a short spec strip under its title (role, stack, hardest constraint, proof, links) and has one drawing: inline SVG in `.diagram`, colored by the room through the `.dg-*` classes in `site.css`, with a `<title>` and `<desc>` that say the same thing in words. StoryGecko and WITS are full case studies (where it came from, how work moves through it, decisions and what they cost, what testing or review found). Their facts come from each project's own repository (build log, roadmap, README): recheck them there before changing a number. No screenshots of the private apps. |
+| `resume.html` | The resume: one page, linked as Resume in every masthead, with a Print or save as PDF button. Its facts repeat the project pages (test counts, results), so change both together. Print styles at the end of `site.css` hide the navigation, the command bar and the buttons. A comment marks where a LinkedIn link goes once the profile is public. |
+| `how-i-work.html` | How I work: how the work is checked, who writes the code on which projects, and the ten engineering standards every change is held to. It is general on purpose: project pages link to it instead of repeating it, and keep only their own examples (WITS keeps "What the second review caught", which this page links to as `#second-review`). Linked from "Hire me", "Rules I work by" and the exits list of every project page. Its room key is `method`, styled with the same dark scheme as Side doors. |
 | `tools/index.html` | Side doors: the room that lists the small tools. It has one door in the corridor; the tools themselves no longer have doors there. |
 | `tools/*.html` | One page per small tool, listed in `tools/index.html` and named in the short "Side doors" section of the front page. |
 | `assets/cadence.css`, `assets/cadence.js`, `assets/cadence-words.js` | The Cadence tool (`tools/cadence.html`): a syllable counter for lyrics. `cadence.js` holds the spelling rules, the line-by-line reading and the click playback (anything in square brackets is never counted, and the page's instructions say so); `cadence-words.js` is a table of the common words the rules get wrong, derived from the CMU Pronouncing Dictionary (license in `assets/cadence-words.LICENSE.txt`). Loaded on that page only. The top half of `cadence.js` also runs in Node. |
 | `assets/trace.css`, `assets/trace.js` | The Trace tool (`tools/trace.html`): one message followed through the router of WITS (`capnknives/WitsV3`). `trace.js` ports the ordered checks of `classify_message()` in `agents/routing_classifier.py`, the tool gates of `agents/orchestrator_preflight.py`, the injection patterns and the PII patterns, with shortened phrase lists; it then draws the path. No model runs: where WITS would call one, the page says so and counts it. Loaded on that page only. The top half of `trace.js` also runs in Node. |
 | `assets/forget-me.css`, `assets/forget-me.js` | The Forget me tool (`tools/forget-me.html`): a small neural network and its training written out by hand, the weight field, and the two ways of taking a fact back. Loaded on that page only. The top half of the script also runs in Node (`require` it) for checking the numbers. |
+| `assets/feeder-match.css`, `assets/feeder-match.js` | The Feeder match tool (`tools/feeder-match.html`): a snake species and weight in, a feeder size, a schedule and a 30-day count out. `FEEDERS` (the size names and gram ranges) is a placeholder taken from one supplier's chart, to be replaced by the breeder's own; `SPECIES` holds the tapering share-of-body-weight curves, the hognose weight ladder and the schedules, for five species (corn snake, Florida kingsnake, Pueblan milk snake, Texas rat snake, western hognose). `ORDER` drives the request form under the ticket: it writes a message the buyer copies, and on a phone a "Text this request" link opens a new text with the message filled in, for the buyer to send to anyone; setting `contactName`, `sms` or `prices` there adds a greeting, sends that link straight to the supplier's number (and shows it on computers too) and adds an estimated total. Loaded on that page only. The top half of the script also runs in Node. |
 | `assets/knobs.css`, `assets/knobs.js` | The Knobs tool (`tools/knobs.html`): how an AI model is made, trained and used, in six stops, with one small language model (1,992 weights, trained on a 46-sentence reading) that runs in the page. Words to numbers, a random model, training, writing a word at a time, wiping weights to look for a fact, and the step up to a chatbot. Three wordings (plain, curious, technical) are picked at the top and kept in the address as `#plain`, `#curious` or `#technical`; each stop has one paragraph per wording, marked `data-lv`. Loaded on that page only. The top half of the script also runs in Node (`require` it) for checking the numbers. |
-| `assets/feeder-match.css`, `assets/feeder-match.js` | The Feeder match tool (`tools/feeder-match.html`): a snake species and weight in, a feeder size, a schedule and a 30-day count out. `FEEDERS` (the size names and gram ranges) is a placeholder taken from one supplier's chart, to be replaced by the breeder's own; `SPECIES` holds the tapering share-of-body-weight curves, the hognose weight ladder and the schedules, for five species (corn snake, Florida kingsnake, Pueblan milk snake, Texas rat snake, western hognose). `ORDER` drives the request form under the ticket: today it only writes a message the buyer copies; setting `contactName`, `sms` or `prices` there adds a greeting, a "Text this request" link and an estimated total. Loaded on that page only. The top half of the script also runs in Node. |
 | `assets/pool-balance.css`, `assets/pool-balance.js` | The pool water balance tool (`tools/pool-balance.html`): its layout, the water chemistry, the dosing plan and the drawn pool wall. Loaded on that page only. |
 | `assets/site.css` | All styling. The front page is dark (`html.box`); each project is a world with its own color and mood, set by `data-room` on `<body>`, a `.band` or a `.door`. |
 | `assets/box.js` | Worlds (the headline starts in superposition and collapses into a numbered world; the number sets that world's constants, which drive the corridor, heading weight and spacing, and a page overlay), the branch map, and the Plain view switch. Loaded on every page for Plain view. |
-| `assets/prompt.js` | The command prompt (`look`, `examine`, `exits`, `go <name>`, `show <kind>`, `walk`, `inventory`, `back`), the things to examine in each room, the hidden way down, and a set of commands that are not in the help. Docked at the bottom of every page; `/` focuses it. |
+| `assets/prompt.js` | The command prompt (`look`, `examine`, `exits`, `go <name>`, `show <kind>`, `walk`, `inventory`, `back`, `resume`, `hire`), the things to examine in each room, the hidden way down, and a set of commands that are not in the help. Docked at the bottom of every page; `/` focuses it. |
+| `assets/contact.js` | The Copy email button (front page, Hire me, and the resume) and the resume's print button. Both start hidden and only appear when they can work; without JavaScript the email link still does. |
 | `assets/bench.js` | The workshop on the front page: one line and three constants to change, eleven probes, two ways home. The "without the record" undo is a simulation. |
 | `assets/backdrop.js` | One WebGL fragment shader with several modes: a backdrop per world, the starfield, and the 3D corridor, whose doors are portals onto the worlds. The corridor holds one door per link in `.door-tags` (up to eight), names the nearest four, and lets you walk on to bring the next ones close. It also pins the door names to their doors and handles clicks on doors. Still frame under reduced motion; off in Plain view; without WebGL the doors become a plain row of links. |
 | `words.html` | The gallery: every quote, reached through the extra door that appears in about one world in six. The same list lives in `QUOTES` in `assets/box.js`, which shows one per world on the front page; change both together. Not linked from the navigation. |
 | `cellar.html`, `assets/cellar.css`, `assets/cellar.js` | The cellar: a hidden page, reached from the front-page prompt (`examine floor`, then `down`). Not linked or indexed. Shelves of jars (one keepsake from each project and tool, the shader, the mustard seed), one idea written in six languages (each sample was run before it went on the page, except the PowerShell and GLSL ones: rerun them if you change them), a tally of every prompt command that fills in as a visitor finds the hidden ones (kept in `sessionStorage`, gone when the tab closes), and the wall. |
-| `worker/`, `.github/workflows/wall.yml` | The cellar wall: a small Cloudflare Worker (`worker/wall.js`) that keeps the names and notes visitors leave, in one KV entry. It stores an id, the name, the note and the time, and nothing about the visitor. `node worker/test.mjs` runs its rules. See "The wall" below. |
+| `worker/`, `.github/workflows/wall.yml` | The cellar wall: a small Cloudflare Worker (`worker/wall.js`) that keeps the names and notes visitors leave, in one Durable Object. It stores an id, the name, the note and the time, and nothing about the visitor. `node worker/test.mjs` runs its rules. See "The wall" below. |
 | `assets/fonts/` | Self-hosted typefaces (Sofia Sans, Sofia Sans Extra Condensed, Literata italic) and their licenses. |
 | `404.html` | Not-found page. Uses absolute paths because it is served at any depth. |
-| `CNAME` | The custom domain, `richardelliot.dev`. |
+| `CNAME` | The custom domain, `richardelliot.dev`. Kept for reference: since the site is published by GitHub Actions, the domain is set in Settings > Pages instead, and this file is not published. |
+| `.github/workflows/pages.yml` | Publishes the site. It copies only the pages, `assets/`, `projects/`, `tools/`, `robots.txt` and `sitemap.xml`, and refuses to publish if a README, config file or the `worker/` folder slips in. A new top-level file or folder that visitors need must be added to its copy step. |
 | `assets/card.png`, `assets/touch-icon.png` | The 1200x630 picture that link previews show (every page's `og:image`), and the icon a phone uses when the site is added to a home screen. |
 | `sitemap.xml`, `robots.txt` | The pages search engines should index. Add a line to `sitemap.xml` for each new page; `words.html`, `cellar.html` and `404.html` stay out. |
 
@@ -67,17 +73,34 @@ The wall in the cellar is hidden until it has a server to talk to.
    Cloudflare with the "Edit Cloudflare Workers" template), `CLOUDFLARE_ACCOUNT_ID`, and
    `WALL_ADMIN_KEY` (any long random string; keep a copy, it is the key that removes notes).
 2. Run the "Cellar wall" workflow (Actions tab, "Run workflow"). It tests the rules, finds or
-   creates the KV namespace, and deploys. The log ends with the Worker's address
+   creates the KV namespace (only read once now, to carry old notes over), and deploys the Worker
+   with its Durable Object. SQLite-backed Durable Objects run on the Workers Free plan. The log ends with the Worker's address
    (`https://cellar-wall.<your-subdomain>.workers.dev`).
 3. Put that address in `<meta name="wall-endpoint" content="">` in `cellar.html` and push.
 
 What is refused: links, addresses, phone numbers, and the words in `WHOLE` and `STEMS` at the
 top of `worker/wall.js` (edit the lists there; `worker/test.mjs` has the cases that must stay
-clean, such as Scunthorpe). The wall holds the newest 200 notes and takes at most 20 an hour in
-total. That limit is for the whole wall because nothing about a visitor is kept to count by.
+clean, such as Scunthorpe). Letters from other alphabets are refused too, because a Cyrillic
+letter can look exactly like a Latin one and carry a slur past the lists; accented Latin letters
+and emoji are fine. The wall holds the newest 200 notes.
+
+Keeping bots off without tracking anyone: nothing about a visitor is kept, so the wall cannot
+count posts per person. Instead each note costs a little work. The page asks `/challenge` for a
+signed puzzle, the browser finds a number that makes `SHA-256(seed + ":" + number)` start with
+the asked-for count of zero bits, and the note is sent with the answer. While the wall is quiet
+that is 12 bits (a few hundredths of a second in a browser). Every note past the third in the
+last hour adds a bit, and each bit doubles the work, so a flood quickly becomes too expensive to
+keep up and real notes cannot be pushed off the wall. A puzzle lasts ten minutes, works once,
+and must be at least as hard as the wall asks for when the note arrives. The numbers are in
+`PUZZLE` in `worker/wall.js`. During a real flood, honest visitors wait too: that is the price of
+not tracking anyone.
+
+All notes live in one Durable Object, which takes one change at a time, so two people signing
+at once cannot overwrite each other. The puzzle's signing key is derived from `WALL_ADMIN_KEY`,
+so there is no extra secret to set.
 
 To remove a note: open `cellar.html#keeper`, type the admin key, and press "wipe" beside it.
-The key stays in that page's memory and is sent only with a wipe.
+The key stays in that page's memory and is sent only with a wipe, as `Authorization: Bearer <key>`.
 
 ## Keep true
 
@@ -103,11 +126,35 @@ not get a door. Trace says its checks, reasons, gates and block messages are the
 the router in `capnknives/WitsV3` changes order or wording, change `assets/trace.js` to match, or
 change the sentences under "What is real here" on the page.
 
+"How I work" states standards as true of every larger project (tests on every change, linters on each pull request, a second security review for anything touching access): keep them true, or change the sentence. It also repeats the wording about who writes the code from the Riftforge page: change both together.
+
+## Security policy
+
+Every page carries a Content-Security-Policy in a `<meta http-equiv>` tag, right after
+`<meta charset>`. It lets the browser run only this site's own scripts, load only this site's
+fonts, styles and images, and talk only to this site and the wall (`*.workers.dev`). If a bug
+ever let someone slip markup onto a page, their script would not run and could not send
+anything anywhere. Inline `style` attributes are allowed (the tools draw with them); inline
+scripts and `onclick=`-style handlers are not.
+
+Keeping it working:
+- A new page copies the whole `<meta http-equiv="Content-Security-Policy">` line from an
+  existing one. Change the policy in every page at once, never in one.
+- The one inline script allowed is `document.documentElement.classList.remove("no-js");`, by
+  its hash (`sha256-XwWd...`). Change that line and the hash must be recomputed, or the page
+  loses its scripted layout. Put any other script in a file under `assets/`.
+- Something from another site (a font, an image, an API) must be added to the matching
+  directive (`font-src`, `img-src`, `connect-src`) or the browser will refuse it.
+
+What a tag in the page cannot do: stop other sites from framing these pages
+(`frame-ancestors` and `X-Frame-Options` only work as real HTTP headers), and GitHub Pages
+does not let a site set its own headers. Moving hosting to Cloudflare, which does, is the
+planned next step.
+
 ## Contact
 
-The front page gives `hello@richardelliot.dev` under "Hire me" and "About", and the prompt answers
-`mail`. The address is a Name.com forward to a personal inbox, so there is no mailbox to check:
-if the forward is ever removed, take the address off the page.
+The front page gives `hello@richardelliot.dev` under "Hire me" and "About", every page's footer
+carries it, every page's navigation links to "Hire me", and the prompt answers `mail`. It is a forwarding address: if the forward is ever removed, take the address off the pages.
 
 ## Domain and HTTPS
 
@@ -161,12 +208,24 @@ python3 -m http.server 8000
 ## After changing a stylesheet or script
 
 Browsers keep `assets/site.css` and the scripts for a while. Each page links them with a version
-tag (`site.css?v=17`). When you change one of those files, raise the number in every HTML file so
-returning visitors get the new one:
+tag (`site.css?v=26`). When you change one of those files, raise the number in every HTML file so
+returning visitors get the new one. Every page uses the same number; the checks on each pull request
+fail if two numbers are mixed:
 
 ```bash
-grep -rl '?v=17' --include='*.html' . | xargs sed -i 's/?v=17/?v=18/g'
+grep -rl '?v=26' --include='*.html' . | xargs sed -i 's/?v=25/?v=27/g'
 ```
+
+## Checks on every pull request
+
+`.github/workflows/ci.yml` runs on each pull request and on every push to `main`. It checks the
+syntax of every script in `assets/`, runs the wall's tests (`node worker/test.mjs`), loads the tools'
+engines in Node (Cadence, Trace, Forget me, Feeder match), checks that nothing private would be
+published, and runs `.github/scripts/check-site.js`, which checks every page: the
+Content-Security-Policy tag is there, every inline script is one the policy allows (JSON-LD blocks
+must parse), all pages share one `?v=` number, and every same-site link points at a file and `#id`
+that exist. Run the page check yourself from the repository root with
+`node .github/scripts/check-site.js`.
 
 ## Screen sizes
 

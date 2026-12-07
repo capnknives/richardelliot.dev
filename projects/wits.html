@@ -2,11 +2,12 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WITS — Richard Elliot</title>
-  <meta name="description" content="WITS: a local-first AI assistant that runs on my own machine. How a message moves through it, what was decided, and what a review found.">
+  <meta name="description" content="WITS: a local-first AI assistant that runs on my own machine. How a message moves through it, how other agents join in, and what the reviews found.">
   <meta property="og:title" content="WITS — Richard Elliot">
-  <meta property="og:description" content="WITS: a local-first AI assistant that runs on my own machine. How a message moves through it, what was decided, and what a review found.">
+  <meta property="og:description" content="WITS: a local-first AI assistant that runs on my own machine. How a message moves through it, how other agents join in, and what the reviews found.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://richardelliot.dev/projects/wits.html">
   <meta property="og:image" content="https://richardelliot.dev/assets/card.png">
@@ -18,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=21">
+  <link rel="stylesheet" href="../assets/site.css?v=26">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="wits">
@@ -27,6 +28,8 @@
     <a class="name" href="../index.html">Richard Elliot</a>
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
+      <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -41,6 +44,14 @@
       <p class="actions"><a class="primary" href="../tools/trace.html" data-exit="trace">Follow a message through it</a><a href="https://github.com/capnknives/WitsV3">Code on GitHub</a></p>
     </div>
 
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Lead and first user: design, review and red-team.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, Ollama, FAISS, SQLite and MCP.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>Local models on one graphics card at home, and nothing leaves without my approval.</dd></div>
+      <div><dt>Proof</dt><dd>More than 2,500 tests passing in CI. Seven of eight red-team suspicions were real, and all seven are fixed.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/capnknives/WitsV3">Code on GitHub</a> &middot; <a href="../tools/trace.html">Trace</a></dd></div>
+    </dl>
+
     <div class="sheet">
       <section>
         <h2>What it is</h2>
@@ -54,12 +65,12 @@
         <div class="body">
 <ol class="flow">
   <li><b>Arrive</b> Everything anyone says comes in on one path.</li>
-  <li><b>Route</b> A list of plain checks runs in order. The first one that says yes decides where the message goes. Many messages never reach a model.</li>
+  <li><b>Route</b> Exact commands are handled in code and never reach a model. Everything else goes to one loop.</li>
   <li><b>Guard</b> Injection patterns, personal-data patterns and the guest allowlist each get to say no.</li>
-  <li><b>Work</b> The orchestrator plans and calls tools, or hands off to a specialist: coding, book writing or self-repair.</li>
+  <li><b>Work</b> In that loop the model decides whether to reply or call a tool, and checks in code stand between its choice and the tool. Coding, book writing and self-repair are still specialists for now.</li>
   <li><b>Answer</b> One reply comes back, however many steps it took.</li>
 </ol>
-<p>The router is ported to this site, with no model behind it, so you can type a message and watch the path it takes. <a href="../tools/trace.html">Open Trace</a>.</p>
+<p>The older keyword router, which still serves guest accounts, is ported to this site, with no model behind it, so you can type a message and watch the path it takes. <a href="../tools/trace.html">Open Trace</a>.</p>
         </div>
       </section>
       <section>
@@ -68,12 +79,14 @@
 <dl class="choices">
   <dt>Local first.</dt>
   <dd>The default models fit in about 8 GB of video memory. Small models are weaker, and I accept that. Asking a cloud model is possible, and it needs my approval each time. It is never automatic.</dd>
-  <dt>Route before you think.</dt>
-  <dd>Cheap checks in plain code come before any model call. That is faster and it is predictable: I can read why a message went where it did. The cost is phrase lists that have to be kept up by hand.</dd>
+  <dt>Check in code, decide in one loop.</dt>
+  <dd>Exact commands are handled in plain code. Everything else goes to one loop where the model decides whether to reply or call a tool, and code checks every call. That is faster than a separate classification call and keyword routing, and I can still read what happened. The cost is that the model now makes the routing choice, and a small model gets some of them wrong. The old path is still there behind a setting.</dd>
+  <dt>One base folder.</dt>
+  <dd>The assistant works inside a single base folder: an inbox it may read and index, and an outbox and a projects folder it may write. Every file read, write and index goes through one check, and files that look like credentials are refused everywhere. Any other folder needs a request that I approve, and the grant expires after a day or a month.</dd>
   <dt>Edits have to prove themselves.</dt>
   <dd>When WITS changes its own code, the change is written, the tests are run, and it is committed only if they pass. Otherwise the file goes back to its original bytes.</dd>
   <dt>Guests get less.</dt>
-  <dd>Family can join on the home network with an invite code. They get chat and a filtered set of tools: no file writes, no self-repair, no settings.</dd>
+  <dd>Guest accounts join with an invite code. They get chat and a filtered set of tools: no file writes, no self-repair, no settings.</dd>
 </dl>
         </div>
       </section>
@@ -83,8 +96,8 @@
 <p>In November 2026 I reviewed the whole codebase against what I want it to become. The list was not flattering, and it is the plan now.</p>
 <ul>
   <li><strong>One model backend.</strong> Ollama is the only real one.</li>
-  <li><strong>One shared secret.</strong> A single token guards every route. No scopes, and no way to cut off one client.</li>
-  <li><strong>Storage is JSON files.</strong> Fine for one user, unsafe once several agents write at once.</li>
+  <li><strong>Access was all or nothing.</strong> One key opened everything, with no way to cut off a single client. The workspace was the first part built the other way: each outside agent gets its own key with its own limits, and I can revoke one without touching the rest.</li>
+  <li><strong>Storage is JSON files.</strong> Fine for one user, unsafe once several agents write at once. The workspace is the first part on a real database, SQLite with migrations. The rest moves over in the foundations stage.</li>
   <li><strong>It only reacts.</strong> WITS acts when typed to. It has no calendar, mail, tasks or reminders.</li>
   <li><strong>Research code beside the hot path.</strong> About 6,000 lines of experiments live next to the code that answers messages.</li>
 </ul>
@@ -94,24 +107,137 @@
         <h2>Where it is going</h2>
         <div class="body">
 <ol>
-  <li><strong>Foundations.</strong> A database in place of JSON files, more than one model provider, and a gateway that gives each client its own identity and scopes.</li>
-  <li><strong>Agents in.</strong> An MCP server, so outside agents can use WITS tools and memory, with access I can revoke.</li>
+  <li><strong>Measure the machine.</strong> Benchmarks before any building, so the plan rests on numbers. Done for the small models; the findings are below.</li>
+  <li><strong>A shared workspace.</strong> An MCP server where outside agents claim tasks, leave handoff notes and ask me for decisions. Approvals come to my phone, and I can cut off any one agent. This moved ahead of everything else because I can use it right away. It shipped on November 22, 2026, and is described in the next section.</li>
+  <li><strong>A simpler conversation core.</strong> The new loop is live as the front door for my own turns. One tool-calling loop on one resident model replaced the separate intent-classification call and the keyword routing. The old path is still there behind a setting and still serves guest accounts. Shipped with it: per-turn metrics, which time each model call and tool call and store no message text; a golden set, first 30 cases and now 61, checked by code rather than by a model, run in a sandbox folder; and a tool-call guard that checks argument schemas and caps retries, repeats and steps. Tools get the session and role from the loop, not from the model. On my 8 GB card, with the same model and the same 30 cases, the old path passed 20 and the new loop passed 25, and the 25 held across three runs. Tool turns went from 5 to 35 seconds down to about one second: a memory search from 35 seconds to about 1, listing files from 8 seconds to 1. Since then the loop got a fixed short tool list: 16 tools it always sees, 12 it finds through a lookup, and 4 risky ones it refuses until approval cards exist. I also added 29 of my own old messages as cases. Across all 61, run three times each, 49 passed every run, 1 passed two of three and 11 failed every run. The runner now saves each failed reply, and reading them was humbling: the small model said it could not write a long story, refused a harmless request, and once told me a feature existed after only saving a note. Those were mostly instructions I had not written yet. A new system prompt and shorter tool descriptions took it to 56 of 61 passing every run, though a corrected checker moved two of those cases by itself. The five that still fail are the same kind of miss: a long story cut short, two questions about its own code answered without looking, and two replies that claim or do more than was asked. Those 56 were measured on the same cases the prompt was written against, which is why the red-team pass below asked for fresh ones. Next: a set of test messages I write myself, better long-form writing, and a coding skill in place of the coding specialist.</li>
+  <li><strong>Foundations.</strong> A database in place of JSON files, more than one model provider, and one resident model, with a heavier model only by an explicit rule.</li>
   <li><strong>Daily affairs.</strong> Tasks, reminders, a scheduler that starts work on its own, calendar and mail with approval before anything is sent.</li>
-  <li><strong>Agents out.</strong> WITS hands whole jobs to other coding agents as supervised workers, and their results pass the same tested-edit rule.</li>
+  <li><strong>Agents out.</strong> WITS hands whole jobs to other coding agents as supervised workers, one graphics-card job at a time, and their results pass the same tested-edit rule.</li>
   <li><strong>Voice.</strong> Local speech in and out.</li>
 </ol>
-<p class="fine">Planned as of November 17, 2026. No phase has started.</p>
+<p class="fine">Plan last updated November 22, 2026, the day the workspace passed its gate and the red-team pass ran. The tool test has not yet been run on the two largest models. For the interface overhaul I have picked a look from mockups. None of it is built yet.</p>
+        </div>
+      </section>
+      <section id="workspace">
+        <h2>The shared workspace</h2>
+        <div class="body">
+<p>The first new piece is built and passed its gate on November 22, 2026. Other AI agents on my own devices can connect to WITS and work on my projects alongside each other. They cannot do it quietly.</p>
+<dl class="choices">
+  <dt>Five tools, and no more.</dt>
+  <dd>Read a project's state, claim a task, leave a handoff note, link a pull request or a file, and ask me to decide something. None of them runs code or touches a file on my machine.</dd>
+  <dt>A key for each agent.</dt>
+  <dd>Every agent gets its own token, limited to the projects and actions I choose. WITS keeps only a hash of it. I can revoke one agent and the others carry on.</dd>
+  <dt>Decisions come to me.</dt>
+  <dd>An agent that needs a yes or no files a request and keeps working. It shows up on an inbox page on my phone, with a push if I want one. Approving records my answer. It does not run anything.</dd>
+  <dt>What agents write is data.</dt>
+  <dd>Text from an agent is cleaned of invisible characters, checked against known injection patterns, flagged if it matches, and shown as plain text. Every tool tells the agent reading it to treat that text as data, not instructions.</dd>
+  <dt>Everything is logged.</dt>
+  <dd>Each call leaves one audit row: who made it, what it was, which project, and how it ended.</dd>
+  <dt>Not on the internet.</dt>
+  <dd>The endpoint is reachable only over a private network between my own devices. Nothing is opened to the outside.</dd>
+</dl>
+<p>The gate was a live test. An outside agent connected with its own token, claimed a task, left a handoff note and asked for a decision. I approved it from my phone. Then I revoked the token, and its access was cut immediately.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What measuring found</h2>
+        <div class="body">
+<p>The machine is a mid-range desktop with a consumer graphics card that has 8 GB of video memory. Before building anything I had a benchmark written and ran every model I keep. One day of measuring changed the plan more than a week of reading would have.</p>
+<table class="figures">
+  <caption>Tokens generated per second, warm, at an 8k context. Measured on my own machine, November 21, 2026.</caption>
+  <tr><th scope="row">Small model, all of it on the graphics card</th><td>208</td></tr>
+  <tr><th scope="row">35B model, as the machine was that morning</th><td>28</td></tr>
+  <tr><th scope="row">Same model, after moving one RAM stick</th><td>36</td></tr>
+  <tr><th scope="row">Same model, on llama.cpp with its expert cache</th><td>46 <small>about</small></td></tr>
+</table>
+<ul>
+  <li><strong>The context size was the biggest fix.</strong> Turn metrics showed the model loading with a 40,960-token context by default and spilling onto the CPU. Fixing it at 8,192 took a short reply from about 25 to 43 seconds down to about one second, before any redesign.</li>
+  <li><strong>A stick in the wrong slot cost a quarter.</strong> Mismatched memory sticks left one memory channel with three times as much as the other. Moving one stick balanced them, and both large models ran about 25% faster. It cost nothing.</li>
+  <li><strong>The readout was wrong.</strong> Ollama reported one large model as 82% on the graphics card. Its own log showed 3.8 GB on the card and 13.2 GB in system memory. I go by the log now.</li>
+  <li><strong>A newer engine beat the convenient one.</strong> llama.cpp added a cache that keeps the busiest parts of a mixture-of-experts model on the graphics card. On this card it took the largest model from 36 to about 46. That is two short runs on one prompt, so I expect less in mixed use.</li>
+  <li><strong>Fast is not the same as dependable.</strong> A second test replays 36 fixed tool-calling cases and scores them in code, with no model as judge. Among the small models, the most reliable got 89% right. The fastest answered in about a quarter of a second and got 75%.</li>
+  <li><strong>The test had bugs of its own.</strong> The first run turned up a tool description that YAML had silently mangled, and a few cases that were unfair to every model. The cases were fixed and the run repeated before any score counted.</li>
+  <li><strong>Small models give up politely.</strong> When a tool call failed, the small models mostly told me so and stopped. They did not try again. That is safe, and it means retries belong in my code, not in the model.</li>
+</ul>
+<p class="fine">Full tables, the exact commands and the caveats are in <a href="https://github.com/capnknives/WitsV3/tree/main/docs/benchmarks">the repository's benchmark notes</a>.</p>
+        </div>
+      </section>
+      <section id="second-review">
+        <h2>What the second review caught</h2>
+        <div class="body">
+<p>WITS is held to the same standards as all my larger projects, set out in <a href="../how-i-work.html" data-exit="method">How I work</a>. One of them is that anything touching access gets a second, independent security review. Here is what that review did on this project.</p>
+<p>It refused the first design contract for the workspace and listed seven security defects. One would have let an agent close tasks in a project it had no access to. Another left room for an agent to approve its own request. All seven were fixed before I would build on it.</p>
+<p>The token code got the same second review. It found no way for a token to leak. It did find that the test meant to prove a token never reaches the logs could not fail. The test was fixed, then shown to fail on a deliberate leak, before the change went in.</p>
+<p>The same review ran on every part that touches access. It kept finding real problems, which is the point of it.</p>
+<ul>
+  <li><strong>A dropped connection could split a write from its record.</strong> A revoked agent could have been left holding a task, or a change could have landed with no audit entry. The write, the check and the record now finish together.</li>
+  <li><strong>One injection check was slow on purpose-built input.</strong> A crafted message took over a second to scan. Rewritten to match the same text, the check takes under a millisecond.</li>
+  <li><strong>An agent could write into a log another agent reads.</strong> Text of its choosing would have reached the file the self-repair agent works from. Those requests are now refused without recording what was sent.</li>
+  <li><strong>A link could lie about where it goes.</strong> An address written as a trusted site followed by an at sign and another host would have looked safe on my phone. It is refused.</li>
+</ul>
+<p>The last review covered the whole workspace at once. It built the real application, connected a real MCP client, and walked the full path: create an agent, claim a task, ask for a decision, approve it, revoke the agent. It passed, with six more fixes to make first.</p>
+        </div>
+      </section>
+      <section id="red-team">
+        <h2>Trying to break it</h2>
+        <div class="body">
+<p>On November 22, after a day with about twenty changes merged, I paused new features. A reviewer with a fresh context read the plan, the results and the code, and said the build had got ahead of its evidence and its safety story. So every suspicion became a failing test first, and nothing was fixed until I had seen the list of what was real.</p>
+<p>Seven of the eight suspicions were real. All seven are fixed, and each test that proved one stays in the suite.</p>
+<ul>
+  <li><strong>A guest could borrow my rights.</strong> The caller's role was kept on a shared object and read after other work had run, so a guest talking at the same time as me could end up with owner access. Role and guest status now belong to each turn.</li>
+  <li><strong>The self-edit tool could write where it should not.</strong> It would have written a secrets file, a git hook or a test setup file that runs on every test. It now refuses those, along with other Windows spellings of the same paths.</li>
+  <li><strong>Running Python was only as safe as one setting.</strong> Outside a container, code it ran could read the machine. It now refuses to run outside one unless I turn that on by hand.</li>
+  <li><strong>Nothing stood between a web page and a write.</strong> If a search result said to save a file, no check in code would have stopped it. Now anything read from the web, a document or another tool is marked untrusted, and for the rest of that turn only read-only tools run. A test with the real model planted that instruction in search results: the model never tried it, and when I asked it to search and then save, it stopped and asked me first.</li>
+  <li><strong>A passing &ldquo;remember&rdquo; stored a whole sentence.</strong> Only an explicit &ldquo;remember that&rdquo; stores now, and only the fact.</li>
+  <li><strong>Credential files were caught by name only.</strong> More names are refused, and a file that starts like a private key is refused before it is indexed.</li>
+  <li><strong>One was real in the code but not on my machine.</strong> With guests on and no token set, a caller would have been treated as me. With guests on, the owner token is now always required.</li>
+</ul>
+<p>The 61 cases were rerun after the fixes, and nothing that passed before failed.</p>
+<p>The eighth suspicion was about the evidence itself: the system prompt had been written against the same cases it was scored on. Two stand-in sets of fresh messages passed 26 of 30 and 20 of 23 by the checker. Reading the second set's replies cut that to 16. The model wrote a history of an event that never happened and summarized a paper that does not exist. The set that counts is one I write myself, and it is still to come.</p>
+<p class="fine">The same pass turned up smaller fixes, among them a calculator that misread numbers with thousands commas and a test container that could reach the network. Both are fixed. The full list, open items included, is in <a href="https://github.com/capnknives/WitsV3/blob/main/docs/roadmap/red-team-2026-11.md">the repository's red-team notes</a>.</p>
         </div>
       </section>
       <section>
         <h2>How it is built</h2>
         <div class="body">
+<figure class="diagram">
+<svg viewBox="0 0 360 278" role="img" aria-labelledby="dg-wt-t dg-wt-d">
+  <title id="dg-wt-t">How requests reach WITS</title>
+  <desc id="dg-wt-d">I reach WITS from a browser or my phone, and other AI agents reach it over MCP with a key each. Every request comes in on one FastAPI path. Checks written in code stand between the model and every tool call. Tools and local models run on my own machine.</desc>
+  <defs><marker id="dg-wt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M87.5,48.0 C87.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M272.5,48.0 C272.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,200.0 C180.0,214.5 87.5,214.5 87.5,229.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,200.0 C180.0,214.5 272.5,214.5 272.5,229.0" marker-end="url(#dg-wt-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="21.0" text-anchor="middle">Me</text>
+  <text class="dg-sub" x="87.5" y="37.0" text-anchor="middle">browser or phone</text>
+  <rect class="dg-node" x="187.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="21.0" text-anchor="middle">Other agents</text>
+  <text class="dg-sub" x="272.5" y="37.0" text-anchor="middle">MCP, a key each</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="97.0" text-anchor="middle">One way in</text>
+  <text class="dg-sub" x="180.0" y="113.0" text-anchor="middle">Python and FastAPI</text>
+  <rect class="dg-node dg-key" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">Checks in code</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">before every tool call</text>
+  <rect class="dg-node" x="2.0" y="230.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="249.0" text-anchor="middle">Tools</text>
+  <text class="dg-sub" x="87.5" y="265.0" text-anchor="middle">31 built in, plus MCP</text>
+  <rect class="dg-node" x="187.0" y="230.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="249.0" text-anchor="middle">Local models</text>
+  <text class="dg-sub" x="272.5" y="265.0" text-anchor="middle">through Ollama</text>
+</svg>
+<figcaption>Every request comes in on one path. The model picks a tool, and checks written in code decide whether the call runs.</figcaption>
+</figure>
 <ul>
   <li><strong>Core:</strong> Python, with a FastAPI web app that also installs on a phone.</li>
   <li><strong>Models:</strong> Ollama, with separate small models for general work, coding and embeddings.</li>
-  <li><strong>Tools:</strong> 28 built in and discovered at start-up, plus outside tools over MCP.</li>
+  <li><strong>Tools:</strong> 31 built in and discovered at start-up, plus outside tools over MCP.</li>
+  <li><strong>Agents in:</strong> an MCP endpoint with five tools, a token for each agent, and SQLite behind it.</li>
   <li><strong>Memory:</strong> a FAISS vector index beside the session records.</li>
-  <li><strong>Tests:</strong> 677 passing in pytest as of July 2026, run by GitHub Actions.</li>
+  <li><strong>Tests:</strong> more than 2,500 in pytest as of November 23, 2026, run by GitHub Actions on two versions of Python.</li>
 </ul>
         </div>
       </section>
@@ -125,6 +251,7 @@
         <li data-room="storygecko"><a href="storygecko.html" data-exit="storygecko">StoryGecko</a></li>
         <li data-room="aquainspection"><a href="aquainspection.html" data-exit="aquainspection">Aquainspection</a></li>
         <li data-room="riftforge"><a href="riftforge.html" data-exit="riftforge">Riftforge</a></li>
+        <li data-room="method"><a href="../how-i-work.html">How I work</a></li>
         <li data-room="tools"><a href="../tools/index.html" data-exit="tools">Side doors</a></li>
       </ul>
     </nav>
@@ -134,6 +261,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 
@@ -145,8 +273,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=21"></script>
-  <script src="../assets/prompt.js?v=21"></script>
-  <script src="../assets/backdrop.js?v=21"></script>
+  <script src="../assets/box.js?v=26"></script>
+  <script src="../assets/prompt.js?v=26"></script>
+  <script src="../assets/backdrop.js?v=26"></script>
 </body>
 </html>

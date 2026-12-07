@@ -2,6 +2,7 @@
 <html lang="en" class="no-js box">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Richard Elliot — apps, AI tools, and research on making AI forget</title>
   <meta name="description" content="Richard Elliot builds apps and AI tools for hire and runs open research on machine unlearning: whether a change to an AI model can truly be taken back.">
@@ -19,7 +20,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/touch-icon.png">
   <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=21">
+  <link rel="stylesheet" href="assets/site.css?v=26">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body>
@@ -29,6 +30,7 @@
     <nav aria-label="Site">
       <a href="#worlds">Projects</a>
       <a href="#hire" data-exit="hire">Hire me</a>
+      <a href="resume.html" data-exit="resume">Resume</a>
       <a href="#about" data-exit="about">About</a>
       <a href="https://github.com/capnknives" data-exit="github">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -39,11 +41,12 @@
     <div class="box-hero" data-backdrop="box">
       <p class="voice" data-world-voice>You are inside the box. Every door opens on a world I built.</p>
       <h1 data-text="I build apps and AI tools. I research how to make AI forget.">I build apps and AI tools. I research how to make AI forget.</h1>
-      <p class="lede">I'm Richard Elliot, an AI software engineering student in Texas. I take on app and AI work for hire, and I run open research on machine unlearning: whether a change to a model can truly be taken back.</p>
+      <p class="lede">I'm Richard Elliot. I build apps and AI tools for hire, and I run open research on machine unlearning: whether a change to a model can truly be taken back.</p>
       <p class="actions">
         <a class="primary" href="#hire">Hire me to build</a>
         <a href="projects/retractbench.html">Read the research</a>
       </p>
+      <p class="proof">Python, PyTorch, FastAPI, TypeScript and React. Texas (Remote). <a href="resume.html">Resume</a> &middot; <a href="https://github.com/capnknives">GitHub</a></p>
     </div>
 
     <div class="world-bar">
@@ -91,7 +94,7 @@
         <dl class="facts">
           <dt>Stage</dt><dd>Research, open source</dd>
           <dt>Made with</dt><dd>Python and PyTorch, on local and rented GPUs</dd>
-          <dt>So far</dt><dd>A published undo method was exact for 0 of 100 edits. Restoring from a record was exact for 100.</dd>
+          <dt>So far</dt><dd>Preliminary: a published undo method came close but was exact for 0 of 100 edits. Restoring from a saved record, the baseline, was exact for all 100.</dd>
         </dl>
       </div>
       <p class="actions"><a class="primary" href="projects/retractbench.html">Enter the lab</a><a href="https://github.com/capnknives/retractbench">Code on GitHub</a></p>
@@ -104,7 +107,7 @@
         <p class="band-pitch">Upload a manuscript and get a story bible: who is who, what happened, and what you have not resolved yet.</p>
         <dl class="facts">
           <dt>Stage</dt><dd>In development, private testing</dd>
-          <dt>Made with</dt><dd>Python and FastAPI</dd>
+          <dt>Made with</dt><dd>Python, FastAPI and React</dd>
           <dt>Its rule</dt><dd>Nothing in the bible changes until the writer says yes.</dd>
         </dl>
       </div>
@@ -115,7 +118,7 @@
       <p class="voice">Behind the third, daylight. An equipment pad in the Texas sun, and a phone that is listening.</p>
       <h3 class="band-title" id="t-aquainspection"><a href="projects/aquainspection.html">Aquainspection</a></h3>
       <div class="band-body">
-        <p class="band-pitch">Pool inspection reports, filled out by talking. A technician walks the equipment pad and the report writes itself.</p>
+        <p class="band-pitch">Field inspection reports, filled out by talking. Built first for pool inspections: a technician walks the equipment pad and the report writes itself.</p>
         <dl class="facts">
           <dt>Stage</dt><dd>Alpha, private demo</dd>
           <dt>Made for</dt><dd>A phone, outdoors, with wet hands</dd>
@@ -147,7 +150,7 @@
         <dl class="facts">
           <dt>Stage</dt><dd>Running at home, open source</dd>
           <dt>Made with</dt><dd>Python, FastAPI and local models through Ollama</dd>
-          <dt>Its rule</dt><dd>Plain checks route a message before any model is asked.</dd>
+          <dt>Its rule</dt><dd>Code checks every tool call before it runs.</dd>
         </dl>
       </div>
       <p class="actions"><a class="primary" href="projects/wits.html">Enter the relay room</a><a href="tools/trace.html">Follow a message</a><a href="https://github.com/capnknives/WitsV3">Code on GitHub</a></p>
@@ -166,7 +169,7 @@
       <ul class="offers">
         <li>
           <h3>An app for your business</h3>
-          <p>Software shaped around how your people already work, on the phones they already carry. Aquainspection began as one sentence from a pool company.</p>
+          <p>Software shaped around how your people already work, on the phones they already carry. Aquainspection, a field inspection app that turns a technician&rsquo;s voice into a finished report, began as one sentence from its first customer.</p>
         </li>
         <li>
           <h3>A product, start to finish</h3>
@@ -177,7 +180,8 @@
           <p>Voice, language models and local models, tested honestly: what works, what does not, and what was never checked.</p>
         </li>
       </ul>
-      <p class="actions"><a class="primary" href="mailto:hello@richardelliot.dev?subject=Something%20to%20build">Email hello@richardelliot.dev</a> <a href="https://github.com/capnknives">Or find me on GitHub</a></p>
+      <p class="side-note">Available for remote contract work: first versions of new products, internal tools, and AI integrations.</p>
+      <p class="actions"><a class="primary" href="mailto:hello@richardelliot.dev?subject=Something%20to%20build">Email hello@richardelliot.dev</a><button type="button" data-copy-email="hello@richardelliot.dev" hidden>Copy email</button><span class="copy-status" data-copy-status role="status"></span> <a href="resume.html">Read my resume</a> <a href="how-i-work.html" data-exit="method">See how I work</a></p>
     </section>
 
     <section class="part workshop" id="workshop" aria-labelledby="workshop-title">
@@ -261,12 +265,19 @@
           <p class="from">From Aquainspection.</p>
         </li>
       </ul>
+      <p class="practiced">Those are the short ones. The engineering standards every change is held to, and who writes the code, are in <a href="how-i-work.html">How I work</a>.</p>
     </section>
 
     <section class="part" aria-labelledby="record-title">
       <p class="voice">What changed, and when.</p>
       <h2 id="record-title">The record</h2>
       <table class="record">
+        <tr><th scope="row">Nov 2026</th><td><strong>WITS, attacked on purpose.</strong> I paused new features to try to break my own assistant. Seven of eight suspicions were real, and all seven are fixed, each with a test. <a href="projects/wits.html#red-team">What was found</a>.</td></tr>
+        <tr><th scope="row">Nov 2026</th><td><strong>retractbench, rechecked.</strong> The published undo method, run again on the paper's own choice of facts, with predictions committed before the run. Six of seven held, and no edit came all the way back. <a href="projects/retractbench.html#recheck">The details</a>.</td></tr>
+        <tr><th scope="row">Nov 2026</th><td><strong>Riftforge, played by an agent.</strong> A harness that lets an AI coding agent play the game and see which line of code answered each command. <a href="projects/riftforge.html#harness">How it works</a>.</td></tr>
+        <tr><th scope="row">Nov 2026</th><td><strong>WITS, shared.</strong> Other AI agents can now join my projects through WITS: a key for each, five tools and no more, and decisions sent to my phone. <a href="projects/wits.html#workspace">The case study has the details</a>.</td></tr>
+        <tr><th scope="row">Nov 2026</th><td><strong>How I work.</strong> The standards every change is held to moved out of the WITS case study to <a href="how-i-work.html">a page of their own</a>.</td></tr>
+        <tr><th scope="row">Nov 2026</th><td><strong>WITS, measured.</strong> I benchmarked the home machine before building on it. A RAM stick in the wrong slot was costing a quarter of the speed, and a newer engine added about another quarter. <a href="projects/wits.html">The case study has the numbers</a>.</td></tr>
         <tr><th scope="row">Nov 2026</th><td><strong>retractbench.</strong> First results against a published reversal method, on two model sizes, using the authors' own code for the edits.</td></tr>
         <tr><th scope="row">Nov 2026</th><td><strong>Knobs.</strong> How an AI model is made, trained and used, in six stops, with a model small enough to train in the browser, as the sixth side door. <a href="tools/knobs.html">Open it</a>.</td></tr>
         <tr><th scope="row">Nov 2026</th><td><strong>Feeder match.</strong> A feeding guide for pet snakes, built for a friend who breeds them, as the fifth side door. <a href="tools/feeder-match.html">Open it</a>.</td></tr>
@@ -287,9 +298,9 @@
       <h2 id="about-title">About</h2>
       <div class="study">
         <div class="study-text">
-          <p>I have read code for most of my life and write scripts as a hobby. For the last four years I have studied AI ethics and how models are made, with one stubborn focus: changing the model itself, in modular and inspectable ways, instead of wrapping it in more context.</p>
+          <p>I have read code for most of my life and have written scripts for years. For the last four years I have studied AI ethics and how models are made, with one stubborn focus: changing the model itself, in modular and inspectable ways, instead of wrapping it in more context.</p>
           <p>Physics is the other obsession. A handful of laws and constants, tuned within a hair, produce a brief window where anything can live. I find that hard to stop thinking about, and it is why this site lets you turn the dials.</p>
-          <p>I am studying AI software engineering, and I plan to continue on to a computer science degree. The best way to reach me is <a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a>. My code is on <a href="https://github.com/capnknives">GitHub, as capnknives</a>.</p>
+          <p>I am based in Texas and work remotely. I am currently completing a degree in AI software engineering, with a computer science degree to follow. The best way to reach me is <a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a>. My code is on <a href="https://github.com/capnknives">GitHub, as capnknives</a>.</p>
         </div>
         <div class="carrying">
           <p class="voice">You are carrying:</p>
@@ -298,7 +309,7 @@
             <li>Python <span>in every world</span></li>
             <li>PyTorch <span>for editing and probing models</span></li>
             <li>FastAPI <span>for StoryGecko and WITS</span></li>
-            <li>TypeScript and Next.js <span>for StoryGecko's editor</span></li>
+            <li>TypeScript and React <span>for StoryGecko's editor</span></li>
             <li>asyncio <span>for a world that never pauses</span></li>
             <li>pytest <span>before anything ships</span></li>
             <li>HTML, CSS and WebGL <span>for this box</span></li>
@@ -311,6 +322,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 
@@ -322,9 +334,10 @@
     </form>
   </div>
 
-  <script src="assets/box.js?v=21"></script>
-  <script src="assets/prompt.js?v=21"></script>
-  <script src="assets/bench.js?v=21"></script>
-  <script src="assets/backdrop.js?v=21"></script>
+  <script src="assets/box.js?v=26"></script>
+  <script src="assets/prompt.js?v=26"></script>
+  <script src="assets/bench.js?v=26"></script>
+  <script src="assets/contact.js?v=26"></script>
+  <script src="assets/backdrop.js?v=26"></script>
 </body>
 </html>

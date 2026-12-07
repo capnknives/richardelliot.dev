@@ -88,6 +88,8 @@
 [data-room="wits"] { --room: var(--trace); --wash: var(--trace-wash); }
 [data-room="knobs"] { --room: var(--knobs); --wash: var(--knobs-wash); }
 [data-room="tools"] { --room: #5d4a12; --wash: #efe9d8; }
+[data-room="method"] { --room: #5d4a12; --wash: #efe9d8; }
+[data-room="resume"] { --room: var(--retract); --wash: var(--paper); }
 
 /* Dark rooms. Scoped to whole pages and front-page bands only, so a link
    that merely points at Riftforge keeps the light scheme. */
@@ -127,6 +129,7 @@ body[data-room="knobs"] {
 
 body[data-room="cellar"],
 body[data-room="tools"],
+body[data-room="method"],
 body[data-room="words"] {
   --wash: #1b1d1c;
   --ink: #e9ece7;
@@ -149,7 +152,9 @@ html {
   font-size: clamp(100%, 0.5rem + 0.55vw, 150%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-bottom: calc(var(--bar) + 1rem);
+  /* --dock is the command bar's measured height (it grows when its log is open), set by
+     assets/prompt.js; before that, the closed bar's height. */
+  scroll-padding-bottom: calc(var(--dock, calc(var(--bar) + env(safe-area-inset-bottom, 0px))) + 1rem);
 }
 
 body {
@@ -159,7 +164,7 @@ body {
   font-family: var(--text);
   font-size: 1.0625rem;
   line-height: 1.55;
-  padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--dock, calc(var(--bar) + env(safe-area-inset-bottom, 0px)));
   overflow-wrap: break-word;
 }
 
@@ -568,7 +573,9 @@ html.box {
 
 .corridor.flat .door-tags {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  /* Each column is wide enough for the longest door name ("Aquainspection", about 4.8em
+     of the label size below), so names never break mid-word; narrow screens get fewer columns. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(clamp(1.75rem, 3.6vw, 3rem) * 5)), 1fr));
   gap: 0.75rem;
 }
 
@@ -582,7 +589,7 @@ html.box {
   opacity: 1 !important;
   font-size: clamp(1.75rem, 3.6vw, 3rem) !important;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   text-shadow: none;
   border-top: 0.4rem solid var(--door);
   padding: 0.75rem 0 1rem;
@@ -797,7 +804,8 @@ html.box body::before {
 }
 
 .band-title {
-  font-size: clamp(3.5rem, 17.5vw, 14rem);
+  /* Same fit as .room-head h1: never wider than the column, so no name breaks mid-word. */
+  font-size: min(clamp(3.5rem, 17.5vw, 14rem), calc((100vw - 2 * var(--gutter) - 1rem) / var(--title-ems, 4.4)));
   font-weight: var(--w-title, 800);
   line-height: 0.8;
   color: var(--room);
@@ -1261,12 +1269,20 @@ html.box body::before {
 }
 
 .room-head h1 {
-  font-size: clamp(3.75rem, 19vw, 15rem);
+  /* As big as the window allows, but never wider than the column: --title-ems is the
+     title's width in em (set per room below for long names), so the word stays whole
+     instead of breaking mid-word. overflow-wrap is only the last resort, for the
+     fallback fonts or extreme zoom. */
+  font-size: min(clamp(3.75rem, 19vw, 15rem), calc((100vw - 2 * var(--gutter) - 1rem) / var(--title-ems, 4.4)));
   line-height: 0.8;
   color: var(--room);
   margin-left: -0.03em;
   overflow-wrap: anywhere;
 }
+
+/* "Aquainspection" is about 4.8em wide in the display face at weight 800. Set on the
+   project page's body and on its band on the front page. */
+[data-room="aquainspection"] { --title-ems: 5.1; }
 
 .room-head .lede {
   margin: clamp(1.25rem, 3.5vw, 2rem) 0 0;
@@ -1315,7 +1331,8 @@ body[data-room="knobs"] .sheet {
 }
 
 body[data-room="cellar"] .sheet,
-body[data-room="tools"] .sheet {
+body[data-room="tools"] .sheet,
+body[data-room="method"] .sheet {
   --ink: #101820;
   --room: #5d4a12;
   --soft: #4d5a66;
@@ -1456,6 +1473,7 @@ body[data-room="trace"] .exits a,
 body[data-room="wits"] .exits a,
 body[data-room="knobs"] .exits a,
 body[data-room="tools"] .exits a,
+body[data-room="method"] .exits a,
 body[data-room="words"] .exits a,
 body[data-room="cellar"] .exits a {
   color: var(--ink);
@@ -1467,6 +1485,7 @@ body[data-room="trace"] .exits a:hover,
 body[data-room="wits"] .exits a:hover,
 body[data-room="knobs"] .exits a:hover,
 body[data-room="tools"] .exits a:hover,
+body[data-room="method"] .exits a:hover,
 body[data-room="words"] .exits a:hover,
 body[data-room="cellar"] .exits a:hover {
   color: var(--room);
@@ -1848,5 +1867,268 @@ html.plain.box body::before {
   .band,
   .part {
     transition: none;
+  }
+}
+
+/* ---------- Buttons beside links: copy the email, print the page ---------- */
+
+.actions button {
+  font: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--room);
+  border-radius: 0;
+  background: transparent;
+  color: var(--room);
+  cursor: pointer;
+}
+
+.actions button.primary {
+  background: var(--room);
+  color: var(--wash);
+}
+
+.actions button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--wash);
+}
+
+.actions button[hidden] {
+  display: none;
+}
+
+.copy-status {
+  align-self: center;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+/* ---------- Front page: the short version, under the headline ---------- */
+
+.proof {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.proof a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Resume ---------- */
+
+.resume-contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-weight: 600;
+}
+
+.resume-item {
+  padding: 0 0 1.25rem;
+}
+
+.resume-item + .resume-item {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.resume-item:last-child {
+  padding-bottom: 0;
+}
+
+.resume-item h3 {
+  font-size: 1.75rem;
+  color: var(--room);
+}
+
+.resume-item h3 a {
+  color: inherit;
+}
+
+.resume-meta {
+  margin: 0.35rem 0 0.6rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.resume-item ul {
+  margin-bottom: 0;
+}
+
+.resume-skills {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1.25rem;
+  margin: 0;
+}
+
+.resume-skills dt,
+.resume-skills dd {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.resume-skills dt:first-of-type,
+.resume-skills dt:first-of-type + dd {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.resume-skills dt {
+  font-weight: 700;
+}
+
+/* ---------- Case studies: the short version, under the title ---------- */
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0 clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0 var(--gutter) clamp(2rem, 5vw, 3rem);
+}
+
+.spec-strip div {
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--room);
+}
+
+.spec-strip dt {
+  font-weight: 700;
+  color: var(--room);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.spec-strip dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- Case studies: one drawing each ----------
+   Inline SVG, drawn in the room's own colors. The words are real text, and a
+   title and description say the same thing to a screen reader. */
+
+.diagram {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+  max-width: 26rem;
+}
+
+.dg-node {
+  fill: var(--paper);
+  stroke: var(--room);
+  stroke-width: 1.5;
+}
+
+/* Mixed from the room's color, not its wash: the dark rooms keep a dark wash, and the
+   sheet the drawing sits on is always light. */
+.dg-key {
+  fill: color-mix(in srgb, var(--room) 12%, var(--paper));
+}
+
+.dg-label {
+  font-family: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.dg-sub {
+  font-family: var(--text);
+  font-size: 11.5px;
+  fill: var(--soft);
+}
+
+.dg-line {
+  fill: none;
+  stroke: var(--room);
+  stroke-width: 1.5;
+}
+
+.dg-head {
+  fill: var(--room);
+}
+
+@media print {
+  .masthead nav,
+  .exits,
+  .colophon,
+  .actions,
+  .plain-toggle {
+    display: none;
+  }
+
+  body[data-room="resume"] {
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+  }
+
+  body[data-room="resume"] .masthead,
+  body[data-room="resume"] .room-head,
+  body[data-room="resume"] .sheet {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body[data-room="resume"] .room-head {
+    padding-top: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  body[data-room="resume"] .room-head h1 {
+    font-size: 2.25rem;
+  }
+
+  body[data-room="resume"] .room-head .lede {
+    max-width: none;
+    font-size: 1.25rem;
+  }
+
+  body[data-room="resume"] .sheet {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  body[data-room="resume"] .sheet section {
+    padding: 0.6rem 0;
+  }
+
+  body[data-room="resume"] .sheet h2 {
+    font-size: 1.375rem;
+  }
+
+  .resume-item {
+    break-inside: avoid;
+  }
+
+  .resume-contact a::after {
+    content: none;
   }
 }

@@ -2,6 +2,7 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StoryGecko — Richard Elliot</title>
   <meta name="description" content="StoryGecko: a writing tool that builds a story bible from your manuscript. How it works, what was decided, and what testing found.">
@@ -18,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=21">
+  <link rel="stylesheet" href="../assets/site.css?v=26">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="storygecko">
@@ -27,6 +28,8 @@
     <a class="name" href="../index.html">Richard Elliot</a>
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
+      <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -40,6 +43,14 @@
       <p class="lede">A story bible that keeps up with your manuscript.</p>
       <p class="actions"><span class="note">The code is private while testing is under way.</span></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Lead. I set the design and the rules, test on my own novella, and decide what ships.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI and Postgres. React and TypeScript on the web.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>Nothing in the story bible changes until the writer says yes.</dd></div>
+      <div><dt>Proof</dt><dd>781 Python, 148 web and 87 browser tests passing on December 6, 2026.</dd></div>
+      <div><dt>Links</dt><dd>The code is private while testing is under way.</dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -90,7 +101,7 @@
   <dt>Nothing updates on its own.</dt>
   <dd>The bible refreshes when the writer agrees, and checks run on request. The cost is a bible that can fall behind the text, so the app shows when it is stale instead of hiding it.</dd>
   <dt>No quote, no answer.</dt>
-  <dd>An answer with no line from the book that checks out is replaced by &ldquo;couldn't find words in the book that answer this.&rdquo; In a blind review, the answers without quotes were the wrong ones.</dd>
+  <dd>An answer with no line from the book that checks out is replaced by &ldquo;couldn't find words in the book that answer this.&rdquo; When a separate AI model scored the answers blind, the ones without quotes were the wrong ones.</dd>
   <dt>Facts are stamped by chapter.</dt>
   <dd>Every fact records where it becomes true. A suggestion at chapter 12 only sees chapters 1 to 12, so the tool cannot leak a twist the reader has not reached. It makes every query more work.</dd>
   <dt>One database.</dt>
@@ -104,7 +115,7 @@
         <h2>What testing found</h2>
         <div class="body">
 <table class="figures">
-  <caption>Story bible accuracy on a 13,000-word novella, scored against a 38-point answer key. Same prompts and same code for both models. November 9, 2026.</caption>
+  <caption>Story bible accuracy on a 13,000-word novella, scored against a 38-point answer key. Same prompts and same code for both models. One book and one answer key, so a first signal rather than a benchmark. November 9, 2026.</caption>
   <tr><th scope="row">Small local model, 8 GB graphics card</th><td>22 <small>/ 38</small></td></tr>
   <tr><th scope="row">Large cloud model</th><td>37 <small>/ 38</small></td></tr>
 </table>
@@ -119,15 +130,46 @@
       <section>
         <h2>How it is built</h2>
         <div class="body">
+<figure class="diagram">
+<svg viewBox="0 0 360 354" role="img" aria-labelledby="dg-sg-t dg-sg-d">
+  <title id="dg-sg-t">How StoryGecko is put together</title>
+  <desc id="dg-sg-d">The web app talks to a FastAPI API. The API saves work to Postgres, which also holds the job queue. A worker takes jobs from the queue and calls a local or cloud model. What the merge cannot settle goes to a review queue, where the writer decides.</desc>
+  <defs><marker id="dg-sg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M180.0,48.0 L180.0,77.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,200.0 L180.0,229.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 87.5,290.5 87.5,305.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 272.5,290.5 272.5,305.0" marker-end="url(#dg-sg-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="21.0" text-anchor="middle">Web app</text>
+  <text class="dg-sub" x="180.0" y="37.0" text-anchor="middle">React and TypeScript, works offline</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="97.0" text-anchor="middle">API</text>
+  <text class="dg-sub" x="180.0" y="113.0" text-anchor="middle">Python and FastAPI, never waits on a model</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">Postgres</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">the data and the job queue</text>
+  <rect class="dg-node" x="2.0" y="230.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="249.0" text-anchor="middle">Worker</text>
+  <text class="dg-sub" x="180.0" y="265.0" text-anchor="middle">one chapter at a time</text>
+  <rect class="dg-node" x="2.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="325.0" text-anchor="middle">Model</text>
+  <text class="dg-sub" x="87.5" y="341.0" text-anchor="middle">local or cloud</text>
+  <rect class="dg-node dg-key" x="187.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="325.0" text-anchor="middle">Review queue</text>
+  <text class="dg-sub" x="272.5" y="341.0" text-anchor="middle">the writer says yes</text>
+</svg>
+<figcaption>The API hands slow work to a queue in the same database, and the bible changes only from the review queue.</figcaption>
+</figure>
 <ul>
-  <li><strong>Web:</strong> Next.js and TypeScript, with a Tiptap editor. Installable, and it keeps working offline.</li>
+  <li><strong>Web:</strong> React and TypeScript on Vite, with a Tiptap editor. Installable, and it keeps working offline.</li>
   <li><strong>API:</strong> Python and FastAPI. Accounts, uploads, the editor and the assistant routes.</li>
   <li><strong>Worker:</strong> a Python process that claims jobs from the Postgres queue and calls the model.</li>
   <li><strong>Data:</strong> Postgres with pgvector, SQLite for local runs, schema changes as Alembic migrations.</li>
-  <li><strong>Models:</strong> a local model through Ollama, or Anthropic's API, behind one small interface.</li>
-  <li><strong>Tests:</strong> more than 300, in pytest and in a real browser with Playwright, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
+  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own key for another provider, behind one small interface.</li>
+  <li><strong>Tests:</strong> 781 in pytest, 148 for the web app and 87 in a real browser with Playwright, all passing on December 6, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
 </ul>
-<p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I work with AI coding agents and direct them. I set the rules above, test on my own book, and decide what ships.</p>
+<p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I set the rules above, test on my own book, and decide what ships. Who writes the code is in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
       </section>
       <section>
@@ -147,6 +189,7 @@
         <li data-room="aquainspection"><a href="aquainspection.html" data-exit="aquainspection">Aquainspection</a></li>
         <li data-room="riftforge"><a href="riftforge.html" data-exit="riftforge">Riftforge</a></li>
         <li data-room="wits"><a href="wits.html" data-exit="wits">WITS</a></li>
+        <li data-room="method"><a href="../how-i-work.html" data-exit="method">How I work</a></li>
         <li data-room="tools"><a href="../tools/index.html" data-exit="tools">Side doors</a></li>
       </ul>
     </nav>
@@ -155,6 +198,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 
@@ -166,8 +210,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=21"></script>
-  <script src="../assets/prompt.js?v=21"></script>
-  <script src="../assets/backdrop.js?v=21"></script>
+  <script src="../assets/box.js?v=26"></script>
+  <script src="../assets/prompt.js?v=26"></script>
+  <script src="../assets/backdrop.js?v=26"></script>
 </body>
 </html>
