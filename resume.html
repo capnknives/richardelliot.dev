@@ -98,6 +98,12 @@
   <h3>DataAnnotation</h3>
   <p class="resume-meta">Freelance, 2025 to present</p>
   <p>AI evaluation and Python code review.</p>
+  <ul>
+    <li>Write scoring rubrics for model answers to coding and reasoning tasks.</li>
+    <li>Design hard test tasks: a prompt, a set of input files with planted traps, and guidelines for the grader.</li>
+    <li>Check code and text that models write for correctness, and rank answers against each other.</li>
+    <li>Test models with adversarial prompts to find where they fail.</li>
+  </ul>
 </div>
         </div>
       </section>
@@ -106,7 +112,7 @@
         <div class="body">
 <div class="resume-item">
   <h3><a href="projects/retractbench.html">retractbench</a></h3>
-  <p class="resume-meta">Open research benchmark. Python, PyTorch, local and rented GPUs.</p>
+  <p class="resume-meta">Open research benchmark. Python and PyTorch, on my own 8 GB GPU and rented A100s on Modal.</p>
   <ul>
     <li>Tests whether an edit to a language model can be fully taken back, with one protocol and the same probes for every editing method.</li>
     <li>Preliminary results: a published undo method was exact for 0 of 100 edits on Qwen2.5-7B. The baseline that restores from a saved record was exact for all 100.</li>
@@ -118,6 +124,7 @@
   <p class="resume-meta">Local-first assistant, open source. Python, FastAPI, Ollama, MCP.</p>
   <ul>
     <li>One tool-calling loop on local models, with code that checks every tool call before it runs.</li>
+    <li>Runs on one 8 GB graphics card at home. I benchmarked every model before building; the small one writes about 208 tokens a second.</li>
     <li>A shared workspace where outside AI agents join over MCP, each with its own key, and decisions come to my phone.</li>
     <li>A red-team pass on my own assistant: seven of eight suspected problems were real, and all seven are fixed, each with a test. More than 2,500 tests run in CI.</li>
   </ul>
