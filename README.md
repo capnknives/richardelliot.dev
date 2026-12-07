@@ -11,8 +11,9 @@ wall's server code and the workflows are not served.
 | Path | What |
 | --- | --- |
 | `index.html` | Front page: the inside of the box (headline), the 3D corridor whose doors are links, the world bar (number, constants, jump), a band per project, side doors (small tools), hire me, the workshop, beliefs, working rules, the record, about. |
-| `projects/*.html` | One page per project: retractbench, StoryGecko, Aquainspection, Riftforge, WITS. StoryGecko and WITS are full case studies (where it came from, how work moves through it, decisions and what they cost, what testing or review found). Their facts come from each project's own repository (build log, roadmap, README): recheck them there before changing a number. No screenshots of the private apps. |
-| `how-i-work.html` | How I work: who writes the code on which projects, and the ten engineering standards every change is held to. It is general on purpose: project pages link to it instead of repeating it, and keep only their own examples (WITS keeps "What the second review caught", which this page links to as `#second-review`). Linked from "Hire me", "Rules I work by" and the exits list of every project page. Its room key is `method`, styled with the same dark scheme as Side doors. |
+| `projects/*.html` | One page per project: retractbench, StoryGecko, Aquainspection, Riftforge, WITS. Each opens with a short spec strip under its title (role, stack, hardest constraint, proof, links) and has one drawing: inline SVG in `.diagram`, colored by the room through the `.dg-*` classes in `site.css`, with a `<title>` and `<desc>` that say the same thing in words. StoryGecko and WITS are full case studies (where it came from, how work moves through it, decisions and what they cost, what testing or review found). Their facts come from each project's own repository (build log, roadmap, README): recheck them there before changing a number. No screenshots of the private apps. |
+| `resume.html` | The resume: one page, linked as Resume in every masthead, with a Print or save as PDF button. Its facts repeat the project pages (test counts, results), so change both together. Print styles at the end of `site.css` hide the navigation, the command bar and the buttons. A comment marks where a LinkedIn link goes once the profile is public. |
+| `how-i-work.html` | How I work: how the work is checked, who writes the code on which projects, and the ten engineering standards every change is held to. It is general on purpose: project pages link to it instead of repeating it, and keep only their own examples (WITS keeps "What the second review caught", which this page links to as `#second-review`). Linked from "Hire me", "Rules I work by" and the exits list of every project page. Its room key is `method`, styled with the same dark scheme as Side doors. |
 | `tools/index.html` | Side doors: the room that lists the small tools. It has one door in the corridor; the tools themselves no longer have doors there. |
 | `tools/*.html` | One page per small tool, listed in `tools/index.html` and named in the short "Side doors" section of the front page. |
 | `assets/cadence.css`, `assets/cadence.js`, `assets/cadence-words.js` | The Cadence tool (`tools/cadence.html`): a syllable counter for lyrics. `cadence.js` holds the spelling rules, the line-by-line reading and the click playback (anything in square brackets is never counted, and the page's instructions say so); `cadence-words.js` is a table of the common words the rules get wrong, derived from the CMU Pronouncing Dictionary (license in `assets/cadence-words.LICENSE.txt`). Loaded on that page only. The top half of `cadence.js` also runs in Node. |
@@ -22,7 +23,8 @@ wall's server code and the workflows are not served.
 | `assets/pool-balance.css`, `assets/pool-balance.js` | The pool water balance tool (`tools/pool-balance.html`): its layout, the water chemistry, the dosing plan and the drawn pool wall. Loaded on that page only. |
 | `assets/site.css` | All styling. The front page is dark (`html.box`); each project is a world with its own color and mood, set by `data-room` on `<body>`, a `.band` or a `.door`. |
 | `assets/box.js` | Worlds (the headline starts in superposition and collapses into a numbered world; the number sets that world's constants, which drive the corridor, heading weight and spacing, and a page overlay), the branch map, and the Plain view switch. Loaded on every page for Plain view. |
-| `assets/prompt.js` | The command prompt (`look`, `examine`, `exits`, `go <name>`, `show <kind>`, `walk`, `inventory`, `back`), the things to examine in each room, the hidden way down, and a set of commands that are not in the help. Docked at the bottom of every page; `/` focuses it. |
+| `assets/prompt.js` | The command prompt (`look`, `examine`, `exits`, `go <name>`, `show <kind>`, `walk`, `inventory`, `back`, `resume`, `hire`), the things to examine in each room, the hidden way down, and a set of commands that are not in the help. Docked at the bottom of every page; `/` focuses it. |
+| `assets/contact.js` | The Copy email button (front page, Hire me, and the resume) and the resume's print button. Both start hidden and only appear when they can work; without JavaScript the email link still does. |
 | `assets/bench.js` | The workshop on the front page: one line and three constants to change, eleven probes, two ways home. The "without the record" undo is a simulation. |
 | `assets/backdrop.js` | One WebGL fragment shader with several modes: a backdrop per world, the starfield, and the 3D corridor, whose doors are portals onto the worlds. The corridor holds one door per link in `.door-tags` (up to eight), names the nearest four, and lets you walk on to bring the next ones close. It also pins the door names to their doors and handles clicks on doors. Still frame under reduced motion; off in Plain view; without WebGL the doors become a plain row of links. |
 | `words.html` | The gallery: every quote, reached through the extra door that appears in about one world in six. The same list lives in `QUOTES` in `assets/box.js`, which shows one per world on the front page; change both together. Not linked from the navigation. |
@@ -194,12 +196,12 @@ python3 -m http.server 8000
 ## After changing a stylesheet or script
 
 Browsers keep `assets/site.css` and the scripts for a while. Each page links them with a version
-tag (`site.css?v=24`). When you change one of those files, raise the number in every HTML file so
+tag (`site.css?v=25`). When you change one of those files, raise the number in every HTML file so
 returning visitors get the new one. Every page uses the same number; the checks on each pull request
 fail if two numbers are mixed:
 
 ```bash
-grep -rl '?v=24' --include='*.html' . | xargs sed -i 's/?v=24/?v=25/g'
+grep -rl '?v=25' --include='*.html' . | xargs sed -i 's/?v=25/?v=26/g'
 ```
 
 ## Checks on every pull request

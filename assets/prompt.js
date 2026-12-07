@@ -146,8 +146,8 @@
   }
 
   /* Every command, by one name each, so the cellar can show which have been found.
-     The first nine are in the help. The rest are for people who try things. */
-  var LISTED = ["help", "look", "examine", "exits", "go", "show", "walk", "inventory", "back"];
+     The first eleven are in the help. The rest are for people who try things. */
+  var LISTED = ["help", "look", "examine", "exits", "go", "show", "walk", "inventory", "back", "resume", "hire"];
   var HIDDEN = [
     ["down", /^(down|d)$/], ["jump", /^(jump|fork)$/], ["origin", /^origin$/], ["world", /^(world|constants|where|whereami)$/],
     ["score", /^(score|stats)$/], ["observe", /^(observe|measure)$/], ["who", /^who$/], ["north", /^(n|s|e|w|north|south|east|west)$/],
@@ -156,7 +156,8 @@
     ["xyzzy", /^(xyzzy|plugh)$/], ["42", /^42$/], ["quit", /^(quit|exit|logout)$/], ["sign", /^sign$/]
   ];
   var ALSO = { "?": "help", l: "look", x: "examine", inspect: "examine", ls: "exits", cd: "go", open: "go", enter: "go",
-    filter: "show", list: "show", forward: "walk", onward: "walk", advance: "walk", i: "inventory", inv: "inventory", up: "back", u: "back" };
+    filter: "show", list: "show", forward: "walk", onward: "walk", advance: "walk", i: "inventory", inv: "inventory", up: "back", u: "back",
+    cv: "resume" };
   function found() {
     try { return (window.sessionStorage.getItem("cmds") || "").split(",").filter(Boolean); } catch (e) { return []; }
   }
@@ -231,6 +232,8 @@
       return squashed.length > 1 && (f.key.indexOf(squashed) === 0 || f.name.toLowerCase().replace(/[^a-z0-9]/g, "").indexOf(squashed) === 0);
     });
     if (squashed === "sidedoors" || squashed === "side" || squashed === "passage") return { key: "tools", href: new URL("tools/", root()).href };
+    if (squashed === "resume" || squashed === "cv") return { key: "resume", href: new URL("resume.html", root()).href };
+    if (squashed === "hire" || squashed === "hireme") return { key: "hire", href: new URL("index.html#hire", root()).href };
     return filed.length === 1 ? { key: filed[0].key, href: new URL(filed[0].path, root()).href } : null;
   }
 
@@ -282,7 +285,7 @@
       return;
     }
     if (verb === "help" || verb === "?") {
-      say(raw, "look       this page\nexamine X  look closer\nexits      where you can go\ngo X       go there\nshow X     ai, apps, tools, all\nwalk       down the corridor\ninventory  what you carry\nback       front page\n\n/ jumps here. Esc clears.\nThere are other commands. Try things.");
+      say(raw, "look       this page\nexamine X  look closer\nexits      where you can go\ngo X       go there\nshow X     ai, apps, tools, all\nwalk       down the corridor\ninventory  what you carry\nback       front page\nresume     my resume\nhire       how to hire me\n\n/ jumps here. Esc clears.\nThere are other commands. Try things.");
       return;
     }
     if ((verb === "look" || verb === "l") && !rest) {
@@ -316,6 +319,10 @@
     }
     if (verb === "exits" || verb === "ls") {
       say(raw, "Exits: " + names() + ".");
+      return;
+    }
+    if ((verb === "resume" || verb === "cv" || verb === "hire") && !rest) {
+      go(raw, verb === "hire" ? "hire" : "resume");
       return;
     }
     if (verb === "inventory" || verb === "i" || verb === "inv") {

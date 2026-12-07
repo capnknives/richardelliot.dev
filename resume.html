@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume — Richard Elliot</title>
+  <meta name="description" content="Resume of Richard Elliot, software engineer in Texas, working remotely: apps, AI tools, and open research on machine unlearning.">
+  <meta property="og:title" content="Resume — Richard Elliot">
+  <meta property="og:description" content="Resume of Richard Elliot, software engineer in Texas, working remotely: apps, AI tools, and open research on machine unlearning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://richardelliot.dev/resume.html">
+  <meta property="og:image" content="https://richardelliot.dev/assets/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Richard Elliot: I build apps and AI tools. I research how to make AI forget.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://richardelliot.dev/resume.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=25">
+  <script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body data-room="resume">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <a class="name" href="index.html">Richard Elliot</a>
+    <nav aria-label="Site">
+      <a href="index.html#worlds">Projects</a>
+      <a href="index.html#hire">Hire me</a>
+      <a href="resume.html" aria-current="page">Resume</a>
+      <a href="index.html#about">About</a>
+      <a href="https://github.com/capnknives">GitHub</a>
+      <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="room-head resume-head">
+      <p class="state">Texas (Remote). Open to contract work.</p>
+      <h1>Resume</h1>
+      <p class="lede">Richard Elliot. I build apps and AI tools, and I research how to make AI forget.</p>
+      <ul class="resume-contact" aria-label="Contact">
+        <li><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></li>
+        <li><a href="https://richardelliot.dev/">richardelliot.dev</a></li>
+        <li><a href="https://github.com/capnknives">github.com/capnknives</a></li>
+        <!-- LinkedIn: add the profile link here once it is public. -->
+      </ul>
+      <p class="actions"><button type="button" class="primary" data-print hidden>Print or save as PDF</button><a href="mailto:hello@richardelliot.dev?subject=Something%20to%20build">Email me</a><button type="button" data-copy-email="hello@richardelliot.dev" hidden>Copy email</button><span class="copy-status" data-copy-status role="status"></span></p>
+    </div>
+
+    <div class="sheet resume">
+      <section>
+        <h2>Summary</h2>
+        <div class="body">
+<p>I build apps and AI tools, and I run open research on machine unlearning: whether a change to a language model can be fully taken back. On my larger projects I lead as the architect and the reviewer. I set the design and the standards, AI agents write much of the code, and every change is tested and reviewed before it merges.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Experience</h2>
+        <div class="body">
+<div class="resume-item">
+  <h3>DataAnnotation</h3>
+  <p class="resume-meta">Freelance, 2025 to present</p>
+  <p>AI evaluation and Python code review.</p>
+</div>
+        </div>
+      </section>
+      <section>
+        <h2>Selected work</h2>
+        <div class="body">
+<div class="resume-item">
+  <h3><a href="projects/retractbench.html">retractbench</a></h3>
+  <p class="resume-meta">Open research benchmark. Python, PyTorch, local and rented GPUs.</p>
+  <ul>
+    <li>Tests whether an edit to a language model can be fully taken back, with one protocol and the same probes for every editing method.</li>
+    <li>Preliminary results: a published undo method was exact for 0 of 100 edits on Qwen2.5-7B. The baseline that restores from a saved record was exact for all 100.</li>
+    <li>Reran the larger model on the paper&rsquo;s own selection of facts, with predictions committed before the run. Every run records its commit, config and library versions.</li>
+  </ul>
+</div>
+<div class="resume-item">
+  <h3><a href="projects/wits.html">WITS</a></h3>
+  <p class="resume-meta">Local-first assistant, open source. Python, FastAPI, Ollama, MCP.</p>
+  <ul>
+    <li>One tool-calling loop on local models, with code that checks every tool call before it runs.</li>
+    <li>A shared workspace where outside AI agents join over MCP, each with its own key, and decisions come to my phone.</li>
+    <li>A red-team pass on my own assistant: seven of eight suspected problems were real, and all seven are fixed, each with a test. More than 2,500 tests run in CI.</li>
+  </ul>
+</div>
+<div class="resume-item">
+  <h3><a href="projects/storygecko.html">StoryGecko</a></h3>
+  <p class="resume-meta">Writing tool in private testing. Python, FastAPI, Postgres, React and TypeScript.</p>
+  <ul>
+    <li>Reads a manuscript and drafts a story bible. Answers quote the lines they rest on, and nothing changes until the writer agrees.</li>
+    <li>Background jobs run from a Postgres queue, so the API never waits on a model. Works offline, with local or cloud models.</li>
+    <li>781 Python tests, 148 web tests and 87 browser tests passing in CI on December 6, 2026.</li>
+  </ul>
+</div>
+<div class="resume-item">
+  <h3><a href="projects/aquainspection.html">Aquainspection</a></h3>
+  <p class="resume-meta">Voice-first field inspection platform. Alpha, private demo.</p>
+  <ul>
+    <li>A technician talks through an inspection on a phone, and the app turns the walk-through into a structured report.</li>
+    <li>Anything voice gets wrong can be fixed with a tap, a typed entry or a photo of the nameplate.</li>
+    <li>My own research behind it: comparable inspection software, the rules that apply in Texas, and how each manufacturer encodes dates in its serial numbers.</li>
+  </ul>
+</div>
+<div class="resume-item">
+  <h3><a href="projects/riftforge.html">Riftforge</a></h3>
+  <p class="resume-meta">Text-game engine, open source, and a live alpha game. Python and asyncio, standard library only.</p>
+  <ul>
+    <li>A persistent multiplayer world, played in a browser or over telnet, with no third-party runtime dependencies.</li>
+    <li>A harness that lets an AI coding agent play the game and see which line of code answered each command.</li>
+  </ul>
+</div>
+        </div>
+      </section>
+      <section>
+        <h2>Skills</h2>
+        <div class="body">
+<dl class="resume-skills">
+  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, HTML and CSS</dd>
+  <dt>AI</dt><dd>PyTorch, model editing, local models through Ollama, MCP, test sets checked by code</dd>
+  <dt>Back end</dt><dd>FastAPI, asyncio, Postgres, SQLite, Alembic migrations</dd>
+  <dt>Front end</dt><dd>React, Vite, Tiptap, plain HTML with no build step</dd>
+  <dt>Testing</dt><dd>pytest, Playwright, GitHub Actions</dd>
+</dl>
+        </div>
+      </section>
+      <section>
+        <h2>How I work</h2>
+        <div class="body">
+<p>Every change carries its own tests, runs the full suite on its pull request, and is read against its brief before I merge it. Riftforge is the large project where I wrote the most code by hand. The standards are in <a href="how-i-work.html" data-exit="method">How I work</a>.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <div class="body">
+<p>Degree in AI software engineering, in progress, expected 2027. A computer science degree to follow.</p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="exits" aria-label="Pages">
+      <h2>Exits</h2>
+      <ul>
+        <li><a href="index.html" data-exit="home">Front page</a></li>
+        <li data-room="retractbench"><a href="projects/retractbench.html" data-exit="retractbench">retractbench</a></li>
+        <li data-room="storygecko"><a href="projects/storygecko.html" data-exit="storygecko">StoryGecko</a></li>
+        <li data-room="aquainspection"><a href="projects/aquainspection.html" data-exit="aquainspection">Aquainspection</a></li>
+        <li data-room="riftforge"><a href="projects/riftforge.html" data-exit="riftforge">Riftforge</a></li>
+        <li data-room="wits"><a href="projects/wits.html" data-exit="wits">WITS</a></li>
+        <li data-room="method"><a href="how-i-work.html">How I work</a></li>
+      </ul>
+    </nav>
+
+  </main>
+
+  <footer class="colophon">
+    <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
+    <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
+  </footer>
+
+  <div class="prompt" role="region" aria-label="Command bar" data-prompt data-room-text="A clean desk with one sheet of paper on it, squared to the edge. Everything written on it can be checked.">
+    <p class="prompt-log" data-prompt-log aria-live="polite" tabindex="-1"></p>
+    <form autocomplete="off">
+      <label for="cmd" aria-label="Command">&gt;</label>
+      <input id="cmd" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type look, or back">
+    </form>
+  </div>
+
+  <script src="assets/box.js?v=25"></script>
+  <script src="assets/prompt.js?v=25"></script>
+  <script src="assets/contact.js?v=25"></script>
+</body>
+</html>

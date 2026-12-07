@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=24">
+  <link rel="stylesheet" href="../assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="wits">
@@ -29,6 +29,7 @@
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
       <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -42,6 +43,14 @@
       <p class="lede">An assistant that runs on my own machine and answers to me.</p>
       <p class="actions"><a class="primary" href="../tools/trace.html" data-exit="trace">Follow a message through it</a><a href="https://github.com/capnknives/WitsV3">Code on GitHub</a></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Lead and first user: design, review and red-team.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, Ollama, FAISS, SQLite and MCP.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>Local models on one graphics card at home, and nothing leaves without my approval.</dd></div>
+      <div><dt>Proof</dt><dd>More than 2,500 tests passing in CI. Seven of eight red-team suspicions were real, and all seven are fixed.</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/capnknives/WitsV3">Code on GitHub</a> &middot; <a href="../tools/trace.html">Trace</a></dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -191,6 +200,37 @@
       <section>
         <h2>How it is built</h2>
         <div class="body">
+<figure class="diagram">
+<svg viewBox="0 0 360 278" role="img" aria-labelledby="dg-wt-t dg-wt-d">
+  <title id="dg-wt-t">How requests reach WITS</title>
+  <desc id="dg-wt-d">I reach WITS from a browser or my phone, and other AI agents reach it over MCP with a key each. Every request comes in on one FastAPI path. Checks written in code stand between the model and every tool call. Tools and local models run on my own machine.</desc>
+  <defs><marker id="dg-wt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M87.5,48.0 C87.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M272.5,48.0 C272.5,62.5 180.0,62.5 180.0,77.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,200.0 C180.0,214.5 87.5,214.5 87.5,229.0" marker-end="url(#dg-wt-a)"/>
+  <path class="dg-line" d="M180.0,200.0 C180.0,214.5 272.5,214.5 272.5,229.0" marker-end="url(#dg-wt-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="21.0" text-anchor="middle">Me</text>
+  <text class="dg-sub" x="87.5" y="37.0" text-anchor="middle">browser or phone</text>
+  <rect class="dg-node" x="187.0" y="2.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="21.0" text-anchor="middle">Other agents</text>
+  <text class="dg-sub" x="272.5" y="37.0" text-anchor="middle">MCP, a key each</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="97.0" text-anchor="middle">One way in</text>
+  <text class="dg-sub" x="180.0" y="113.0" text-anchor="middle">Python and FastAPI</text>
+  <rect class="dg-node dg-key" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">Checks in code</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">before every tool call</text>
+  <rect class="dg-node" x="2.0" y="230.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="249.0" text-anchor="middle">Tools</text>
+  <text class="dg-sub" x="87.5" y="265.0" text-anchor="middle">31 built in, plus MCP</text>
+  <rect class="dg-node" x="187.0" y="230.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="249.0" text-anchor="middle">Local models</text>
+  <text class="dg-sub" x="272.5" y="265.0" text-anchor="middle">through Ollama</text>
+</svg>
+<figcaption>Every request comes in on one path. The model picks a tool, and checks written in code decide whether the call runs.</figcaption>
+</figure>
 <ul>
   <li><strong>Core:</strong> Python, with a FastAPI web app that also installs on a phone.</li>
   <li><strong>Models:</strong> Ollama, with separate small models for general work, coding and embeddings.</li>
@@ -233,8 +273,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=24"></script>
-  <script src="../assets/prompt.js?v=24"></script>
-  <script src="../assets/backdrop.js?v=24"></script>
+  <script src="../assets/box.js?v=25"></script>
+  <script src="../assets/prompt.js?v=25"></script>
+  <script src="../assets/backdrop.js?v=25"></script>
 </body>
 </html>

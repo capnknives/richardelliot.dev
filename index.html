@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/touch-icon.png">
   <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=24">
+  <link rel="stylesheet" href="assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
     <nav aria-label="Site">
       <a href="#worlds">Projects</a>
       <a href="#hire" data-exit="hire">Hire me</a>
+      <a href="resume.html" data-exit="resume">Resume</a>
       <a href="#about" data-exit="about">About</a>
       <a href="https://github.com/capnknives" data-exit="github">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -45,6 +46,7 @@
         <a class="primary" href="#hire">Hire me to build</a>
         <a href="projects/retractbench.html">Read the research</a>
       </p>
+      <p class="proof">Python, PyTorch, FastAPI, TypeScript and React. Texas (Remote). <a href="resume.html">Resume</a> &middot; <a href="https://github.com/capnknives">GitHub</a></p>
     </div>
 
     <div class="world-bar">
@@ -105,7 +107,7 @@
         <p class="band-pitch">Upload a manuscript and get a story bible: who is who, what happened, and what you have not resolved yet.</p>
         <dl class="facts">
           <dt>Stage</dt><dd>In development, private testing</dd>
-          <dt>Made with</dt><dd>Python and FastAPI</dd>
+          <dt>Made with</dt><dd>Python, FastAPI and React</dd>
           <dt>Its rule</dt><dd>Nothing in the bible changes until the writer says yes.</dd>
         </dl>
       </div>
@@ -179,7 +181,7 @@
         </li>
       </ul>
       <p class="side-note">Available for remote contract work: first versions of new products, internal tools, and AI integrations.</p>
-      <p class="actions"><a class="primary" href="mailto:hello@richardelliot.dev?subject=Something%20to%20build">Email hello@richardelliot.dev</a> <a href="https://github.com/capnknives">Or find me on GitHub</a> <a href="how-i-work.html" data-exit="method">See how I work</a></p>
+      <p class="actions"><a class="primary" href="mailto:hello@richardelliot.dev?subject=Something%20to%20build">Email hello@richardelliot.dev</a><button type="button" data-copy-email="hello@richardelliot.dev" hidden>Copy email</button><span class="copy-status" data-copy-status role="status"></span> <a href="resume.html">Read my resume</a> <a href="how-i-work.html" data-exit="method">See how I work</a></p>
     </section>
 
     <section class="part workshop" id="workshop" aria-labelledby="workshop-title">
@@ -306,7 +308,7 @@
             <li>Python <span>in every world</span></li>
             <li>PyTorch <span>for editing and probing models</span></li>
             <li>FastAPI <span>for StoryGecko and WITS</span></li>
-            <li>TypeScript and Next.js <span>for StoryGecko's editor</span></li>
+            <li>TypeScript and React <span>for StoryGecko's editor</span></li>
             <li>asyncio <span>for a world that never pauses</span></li>
             <li>pytest <span>before anything ships</span></li>
             <li>HTML, CSS and WebGL <span>for this box</span></li>
@@ -331,9 +333,10 @@
     </form>
   </div>
 
-  <script src="assets/box.js?v=24"></script>
-  <script src="assets/prompt.js?v=24"></script>
-  <script src="assets/bench.js?v=24"></script>
-  <script src="assets/backdrop.js?v=24"></script>
+  <script src="assets/box.js?v=25"></script>
+  <script src="assets/prompt.js?v=25"></script>
+  <script src="assets/bench.js?v=25"></script>
+  <script src="assets/contact.js?v=25"></script>
+  <script src="assets/backdrop.js?v=25"></script>
 </body>
 </html>

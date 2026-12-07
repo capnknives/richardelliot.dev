@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=24">
+  <link rel="stylesheet" href="../assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="aquainspection">
@@ -29,6 +29,7 @@
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
       <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -42,6 +43,14 @@
       <p class="lede">Field inspection reports, spoken on site. Built first for pool inspections.</p>
       <p class="actions"><span class="note">The demo is invitation only. The code is private.</span></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Lead. The research is mine, and I set the design and review each change.</dd></div>
+      <div><dt>Stack</dt><dd>A web app built for phones: speech to text, then a reader that fills the report.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>Wet hands, bright sun and a running pump beside the technician.</dd></div>
+      <div><dt>Proof</dt><dd>Alpha with a private demo, tested on my own recordings, including one at a running pump.</dd></div>
+      <div><dt>Links</dt><dd>The demo is invitation only. The code is private.</dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -60,6 +69,34 @@
   <li>Photos attach to the report or stay internal, as the company prefers.</li>
   <li>Each company chooses which reports get generated from one inspection.</li>
 </ul>
+<figure class="diagram">
+<svg viewBox="0 0 360 354" role="img" aria-labelledby="dg-aq-t dg-aq-d">
+  <title id="dg-aq-t">How a spoken inspection becomes a report</title>
+  <desc id="dg-aq-d">The technician talks through the inspection. Speech is turned into text, and a reader turns the words into report fields. The technician reviews on the phone and fixes misses with a tap, a typed entry or a photo. The company's chosen reports come out.</desc>
+  <defs><marker id="dg-aq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M180.0,48.0 L180.0,77.0" marker-end="url(#dg-aq-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-aq-a)"/>
+  <path class="dg-line" d="M180.0,200.0 L180.0,229.0" marker-end="url(#dg-aq-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 87.5,290.5 87.5,305.0" marker-end="url(#dg-aq-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 272.5,290.5 272.5,305.0" marker-end="url(#dg-aq-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="21.0" text-anchor="middle">The technician talks</text>
+  <text class="dg-sub" x="180.0" y="37.0" text-anchor="middle">walking the equipment pad</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="106.0" text-anchor="middle">Speech to text</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">Reader</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">words become report fields</text>
+  <rect class="dg-node dg-key" x="2.0" y="230.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="249.0" text-anchor="middle">Review on the phone</text>
+  <text class="dg-sub" x="180.0" y="265.0" text-anchor="middle">a tap, a typed entry or a photo fixes misses</text>
+  <rect class="dg-node" x="2.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="334.0" text-anchor="middle">Report for the customer</text>
+  <rect class="dg-node" x="187.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="334.0" text-anchor="middle">Reports for the company</text>
+</svg>
+<figcaption>Voice fills what it can. What it is unsure of waits for a tap, and each company chooses which reports come out.</figcaption>
+</figure>
         </div>
       </section>
       <section>
@@ -106,8 +143,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=24"></script>
-  <script src="../assets/prompt.js?v=24"></script>
-  <script src="../assets/backdrop.js?v=24"></script>
+  <script src="../assets/box.js?v=25"></script>
+  <script src="../assets/prompt.js?v=25"></script>
+  <script src="../assets/backdrop.js?v=25"></script>
 </body>
 </html>

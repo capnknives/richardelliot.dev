@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=24">
+  <link rel="stylesheet" href="../assets/site.css?v=25">
   <script>document.documentElement.classList.remove("no-js");</script>
 </head>
 <body data-room="storygecko">
@@ -29,6 +29,7 @@
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
       <a href="../index.html#hire">Hire me</a>
+      <a href="../resume.html">Resume</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -42,6 +43,14 @@
       <p class="lede">A story bible that keeps up with your manuscript.</p>
       <p class="actions"><span class="note">The code is private while testing is under way.</span></p>
     </div>
+
+    <dl class="spec-strip" aria-label="At a glance">
+      <div><dt>Role</dt><dd>Lead. I set the design and the rules, test on my own novella, and decide what ships.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI and Postgres. React and TypeScript on the web.</dd></div>
+      <div><dt>Hardest constraint</dt><dd>Nothing in the story bible changes until the writer says yes.</dd></div>
+      <div><dt>Proof</dt><dd>781 Python, 148 web and 87 browser tests passing on December 6, 2026.</dd></div>
+      <div><dt>Links</dt><dd>The code is private while testing is under way.</dd></div>
+    </dl>
 
     <div class="sheet">
       <section>
@@ -121,13 +130,44 @@
       <section>
         <h2>How it is built</h2>
         <div class="body">
+<figure class="diagram">
+<svg viewBox="0 0 360 354" role="img" aria-labelledby="dg-sg-t dg-sg-d">
+  <title id="dg-sg-t">How StoryGecko is put together</title>
+  <desc id="dg-sg-d">The web app talks to a FastAPI API. The API saves work to Postgres, which also holds the job queue. A worker takes jobs from the queue and calls a local or cloud model. What the merge cannot settle goes to a review queue, where the writer decides.</desc>
+  <defs><marker id="dg-sg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="dg-line" d="M180.0,48.0 L180.0,77.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,124.0 L180.0,153.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,200.0 L180.0,229.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 87.5,290.5 87.5,305.0" marker-end="url(#dg-sg-a)"/>
+  <path class="dg-line" d="M180.0,276.0 C180.0,290.5 272.5,290.5 272.5,305.0" marker-end="url(#dg-sg-a)"/>
+  <rect class="dg-node" x="2.0" y="2.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="21.0" text-anchor="middle">Web app</text>
+  <text class="dg-sub" x="180.0" y="37.0" text-anchor="middle">React and TypeScript, works offline</text>
+  <rect class="dg-node" x="2.0" y="78.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="97.0" text-anchor="middle">API</text>
+  <text class="dg-sub" x="180.0" y="113.0" text-anchor="middle">Python and FastAPI, never waits on a model</text>
+  <rect class="dg-node" x="2.0" y="154.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="173.0" text-anchor="middle">Postgres</text>
+  <text class="dg-sub" x="180.0" y="189.0" text-anchor="middle">the data and the job queue</text>
+  <rect class="dg-node" x="2.0" y="230.0" width="356.0" height="46" rx="3"/>
+  <text class="dg-label" x="180.0" y="249.0" text-anchor="middle">Worker</text>
+  <text class="dg-sub" x="180.0" y="265.0" text-anchor="middle">one chapter at a time</text>
+  <rect class="dg-node" x="2.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="87.5" y="325.0" text-anchor="middle">Model</text>
+  <text class="dg-sub" x="87.5" y="341.0" text-anchor="middle">local or cloud</text>
+  <rect class="dg-node dg-key" x="187.0" y="306.0" width="171.0" height="46" rx="3"/>
+  <text class="dg-label" x="272.5" y="325.0" text-anchor="middle">Review queue</text>
+  <text class="dg-sub" x="272.5" y="341.0" text-anchor="middle">the writer says yes</text>
+</svg>
+<figcaption>The API hands slow work to a queue in the same database, and the bible changes only from the review queue.</figcaption>
+</figure>
 <ul>
-  <li><strong>Web:</strong> Next.js and TypeScript, with a Tiptap editor. Installable, and it keeps working offline.</li>
+  <li><strong>Web:</strong> React and TypeScript on Vite, with a Tiptap editor. Installable, and it keeps working offline.</li>
   <li><strong>API:</strong> Python and FastAPI. Accounts, uploads, the editor and the assistant routes.</li>
   <li><strong>Worker:</strong> a Python process that claims jobs from the Postgres queue and calls the model.</li>
   <li><strong>Data:</strong> Postgres with pgvector, SQLite for local runs, schema changes as Alembic migrations.</li>
-  <li><strong>Models:</strong> a local model through Ollama, or Anthropic's API, behind one small interface.</li>
-  <li><strong>Tests:</strong> more than 300, in pytest and in a real browser with Playwright, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
+  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own key for another provider, behind one small interface.</li>
+  <li><strong>Tests:</strong> 781 in pytest, 148 for the web app and 87 in a real browser with Playwright, all passing on December 6, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
 </ul>
 <p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I set the rules above, test on my own book, and decide what ships. Who writes the code is in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
@@ -170,8 +210,8 @@
     </form>
   </div>
 
-  <script src="../assets/box.js?v=24"></script>
-  <script src="../assets/prompt.js?v=24"></script>
-  <script src="../assets/backdrop.js?v=24"></script>
+  <script src="../assets/box.js?v=25"></script>
+  <script src="../assets/prompt.js?v=25"></script>
+  <script src="../assets/backdrop.js?v=25"></script>
 </body>
 </html>
