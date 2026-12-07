@@ -35,7 +35,7 @@ wall's server code and the workflows are not served.
 | `CNAME` | The custom domain, `richardelliot.dev`. Kept for reference: since the site is published by GitHub Actions, the domain is set in Settings > Pages instead, and this file is not published. |
 | `.github/workflows/pages.yml` | Publishes the site. It copies only the pages, `assets/`, `projects/`, `tools/`, `robots.txt` and `sitemap.xml`, and refuses to publish if a README, config file or the `worker/` folder slips in. A new top-level file or folder that visitors need must be added to its copy step. |
 | `assets/card.png`, `assets/touch-icon.png` | The 1200x630 picture that link previews show (every page's `og:image`), and the icon a phone uses when the site is added to a home screen. |
-| `sitemap.xml`, `robots.txt` | The pages search engines should index. Add a line to `sitemap.xml` for each new page; `words.html`, `cellar.html` and `404.html` stay out. |
+| `sitemap.xml`, `robots.txt` | The pages search engines should index. Add a line to `sitemap.xml` for each new page; `words.html`, `cellar.html` and `404.html` stay out. Each indexed page has a canonical link. `index.html` and `resume.html` carry a JSON-LD `Person` (`https://richardelliot.dev/#person`), so search engines can tell this Richard Elliot from others of the same name; the retractbench, WITS and Riftforge pages carry a `SoftwareSourceCode` block that points to it. Keep the Person details the same in both places. |
 
 ## Add a project
 
