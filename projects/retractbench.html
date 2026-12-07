@@ -63,7 +63,7 @@
 
     <dl class="spec-strip" aria-label="At a glance">
       <div><dt>Role</dt><dd>Researcher and lead. I set the protocol and review every change.</dd></div>
-      <div><dt>Stack</dt><dd>Python and PyTorch, on local and rented GPUs.</dd></div>
+      <div><dt>Stack</dt><dd>Python and PyTorch, on my own 8 GB GPU and rented A100s on Modal.</dd></div>
       <div><dt>Hardest constraint</dt><dd>An undo counts as exact only if all 11 probes match the untouched model.</dd></div>
       <div><dt>Proof</dt><dd>Preliminary: the published undo was exact for 0 of 100 edits. The saved-record baseline, for all 100.</dd></div>
       <div><dt>Links</dt><dd><a href="https://github.com/capnknives/retractbench">Code on GitHub</a></dd></div>
@@ -141,7 +141,7 @@
   <li>Any object with <code>generate</code>, <code>apply</code>, <code>revoke</code> and <code>config</code> methods plugs in as an editor.</li>
   <li>Every run records the git commit, config and library versions next to its results.</li>
   <li>The harness tests run on every change, on two versions of Python.</li>
-  <li>Small models run locally; larger ones run the same scripts on a rented GPU.</li>
+  <li>Qwen2.5-1.5B runs on my own 8 GB graphics card; Qwen2.5-7B runs the same scripts on a rented A100 through Modal.</li>
 </ul>
 <p>The code and analysis were developed with Claude as a coding assistant, and the commits it co-wrote say so. I set the direction and review the work. The standards are in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
