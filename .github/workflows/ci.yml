@@ -1,0 +1,54 @@
+# Checks every pull request before it can merge, and every push to main.
+# Runs on the Node that GitHub's Ubuntu runner already has (nothing is installed).
+# Free: standard GitHub-hosted runners cost nothing on public repositories.
+name: Check site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Script syntax
+        run: |
+          node --version
+          for f in assets/*.js; do node --check "$f"; done
+
+      - name: Wall tests
+        run: node worker/test.mjs
+
+      - name: Tool engines load in Node
+        run: |
+          node -e '
+            const want = {
+              "./assets/cadence.js": ["measure", "parse"],
+              "./assets/trace.js": ["trace", "classify"],
+              "./assets/forget-me.js": ["PEOPLE", "QUESTIONS"],
+              "./assets/feeder-match.js": ["match", "requestText", "ORDER"],
+            };
+            for (const [file, keys] of Object.entries(want)) {
+              const mod = require(file);
+              for (const k of keys) if (!(k in mod)) throw new Error(file + " no longer exports " + k);
+            }
+            console.log("Engines load: " + Object.keys(want).length);
+          '
+
+      - name: Nothing private would be published
+        run: |
+          mkdir _check
+          cp ./*.html robots.txt sitemap.xml _check/
+          cp -r assets projects tools _check/
+          bad=$(find _check \( -name '*.md' -o -name '*.toml' -o -name '*.mjs' -o -name '*.yml' -o -path '*/worker*' -o -name '.*' \) -print)
+          rm -rf _check
+          if [ -n "$bad" ]; then echo "::error::These would be published:"; echo "$bad"; exit 1; fi
+
+      - name: Pages (policy, inline scripts, ?v= numbers, links)
+        run: node .github/scripts/check-site.js

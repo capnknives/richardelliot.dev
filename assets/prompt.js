@@ -444,6 +444,14 @@
     clear.hidden = !log.children.length;
   }).observe(log, { childList: true });
 
+  /* The bar grows when the log has lines in it. Tell the page how tall it is now (--dock),
+     so the page can scroll its last lines (the footer) clear of it instead of under it. */
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      document.documentElement.style.setProperty("--dock", box.offsetHeight + "px");
+    }).observe(box);
+  }
+
   /* "/" jumps to the command bar from anywhere; Escape clears and leaves it. */
   document.addEventListener("keydown", function (event) {
     var el = document.activeElement;

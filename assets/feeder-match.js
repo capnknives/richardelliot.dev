@@ -256,9 +256,14 @@ if (typeof document !== "undefined" && document.getElementById("fm-ticket")) (fu
     var text = requestText({ qty: qty, say: m.size.say, form: state.form, speciesName: sp.inText, weight: fmt(w),
       daysLow: m.daysLow, daysHigh: m.daysHigh, name: state.name });
     $("fm-msg").textContent = text;
+    /* With a supplier number in ORDER.sms the link texts them. Without one, phones still get
+       the link: it opens a new text with the request filled in and the buyer picks who it goes to.
+       A computer without one keeps it hidden, since few of them can send a text. */
     var link = $("fm-text");
-    link.hidden = !ORDER.sms;
-    if (ORDER.sms) link.href = "sms:" + ORDER.sms + "?&body=" + encodeURIComponent(text);
+    var canText = ORDER.sms || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    link.hidden = !canText;
+    if (canText) link.href = "sms:" + (ORDER.sms || "") + "?&body=" + encodeURIComponent(text);
+    else link.removeAttribute("href");
     $("fm-copied").textContent = "";
   }
   function setQty(n) {
