@@ -28,6 +28,7 @@
     <a class="name" href="../index.html">Richard Elliot</a>
     <nav aria-label="Site">
       <a href="../index.html#worlds">Projects</a>
+      <a href="../index.html#hire">Hire me</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/capnknives">GitHub</a>
       <button type="button" class="plain-toggle" data-plain hidden aria-pressed="false">Plain view</button>
@@ -91,7 +92,7 @@
   <dt>Nothing updates on its own.</dt>
   <dd>The bible refreshes when the writer agrees, and checks run on request. The cost is a bible that can fall behind the text, so the app shows when it is stale instead of hiding it.</dd>
   <dt>No quote, no answer.</dt>
-  <dd>An answer with no line from the book that checks out is replaced by &ldquo;couldn't find words in the book that answer this.&rdquo; In a blind review, the answers without quotes were the wrong ones.</dd>
+  <dd>An answer with no line from the book that checks out is replaced by &ldquo;couldn't find words in the book that answer this.&rdquo; When a separate AI model scored the answers blind, the ones without quotes were the wrong ones.</dd>
   <dt>Facts are stamped by chapter.</dt>
   <dd>Every fact records where it becomes true. A suggestion at chapter 12 only sees chapters 1 to 12, so the tool cannot leak a twist the reader has not reached. It makes every query more work.</dd>
   <dt>One database.</dt>
@@ -105,7 +106,7 @@
         <h2>What testing found</h2>
         <div class="body">
 <table class="figures">
-  <caption>Story bible accuracy on a 13,000-word novella, scored against a 38-point answer key. Same prompts and same code for both models. November 9, 2026.</caption>
+  <caption>Story bible accuracy on a 13,000-word novella, scored against a 38-point answer key. Same prompts and same code for both models. One book and one answer key, so a first signal rather than a benchmark. November 9, 2026.</caption>
   <tr><th scope="row">Small local model, 8 GB graphics card</th><td>22 <small>/ 38</small></td></tr>
   <tr><th scope="row">Large cloud model</th><td>37 <small>/ 38</small></td></tr>
 </table>
@@ -128,7 +129,7 @@
   <li><strong>Models:</strong> a local model through Ollama, or Anthropic's API, behind one small interface.</li>
   <li><strong>Tests:</strong> more than 300, in pytest and in a real browser with Playwright, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
 </ul>
-<p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I work with AI coding agents and direct them. I set the rules above, test on my own book, and decide what ships.</p>
+<p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I set the rules above, test on my own book, and decide what ships. Who writes the code is in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
       </section>
       <section>
@@ -157,6 +158,7 @@
 
   <footer class="colophon">
     <p>Richard Elliot. Plain HTML, CSS and a little JavaScript. No framework, no build step.</p>
+    <p><a href="mailto:hello@richardelliot.dev">hello@richardelliot.dev</a></p>
     <p><a href="https://github.com/capnknives/richardelliot.dev">Source for this site</a></p>
   </footer>
 
