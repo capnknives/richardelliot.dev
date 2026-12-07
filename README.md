@@ -213,7 +213,7 @@ returning visitors get the new one. Every page uses the same number; the checks 
 fail if two numbers are mixed:
 
 ```bash
-grep -rl '?v=26' --include='*.html' . | xargs sed -i 's/?v=25/?v=27/g'
+grep -rl '?v=26' --include='*.html' . | xargs sed -i 's/?v=26/?v=27/g'
 ```
 
 ## Checks on every pull request
