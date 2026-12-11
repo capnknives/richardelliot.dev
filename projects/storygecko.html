@@ -48,7 +48,7 @@
       <div><dt>Role</dt><dd>Lead. I set the design and the rules, test on my own novella, and decide what ships.</dd></div>
       <div><dt>Stack</dt><dd>Python, FastAPI and Postgres. React and TypeScript on the web.</dd></div>
       <div><dt>Hardest constraint</dt><dd>Nothing in the story bible changes until the writer says yes.</dd></div>
-      <div><dt>Proof</dt><dd>781 Python, 148 web and 87 browser tests passing on December 6, 2026.</dd></div>
+      <div><dt>Proof</dt><dd>869 Python, 153 web and 87 browser tests passing on December 6, 2026.</dd></div>
       <div><dt>Links</dt><dd>The code is private while testing is under way.</dd></div>
     </dl>
 
@@ -70,12 +70,16 @@
         <h2>What it does</h2>
         <div class="body">
 <ul>
-  <li><strong>Reads the book.</strong> Upload a manuscript or write in the built-in editor. It drafts the story bible: outline, characters and relationships.</li>
+  <li><strong>Reads the book.</strong> Write in the built-in editor or bring a book in from .docx, .md, .txt, a Scrivener project or Google Docs. It drafts the story bible: outline, characters and relationships.</li>
   <li><strong>Asks instead of guessing.</strong> Anything uncertain or contradictory goes to a review queue for the writer to settle.</li>
   <li><strong>Answers with quotes.</strong> Ask your book a question and the answer comes with the lines it rests on, each one clickable.</li>
-  <li><strong>Checks continuity.</strong> On request, it flags where a chapter contradicts what the rest of the book says.</li>
+  <li><strong>Checks continuity.</strong> On request, it flags where a chapter contradicts what the rest of the book says. Style underlines point out the writer&rsquo;s own habits, like repeated words and long sentences, with no AI involved, and each one can be turned off.</li>
   <li><strong>Suggests, from where you are.</strong> &ldquo;What happens next&rdquo; offers three directions from the cursor, using only what a reader would know by that page.</li>
-  <li><strong>Keeps your words safe.</strong> Autosave, revisions, a 30-day trash, offline writing, and export to .docx, .md, .txt or a full backup.</li>
+  <li><strong>Helps when you are stuck.</strong> The Stuck? button offers three plot paths, each heading toward something the story already holds: a thread left open, an event that was planned, or a likely plot hole. The writer can ask each path questions. It gives directions, never prose.</li>
+  <li><strong>Lays out the book.</strong> A board with a card per chapter and its status, from outline to final, dragged into order. A daily word goal and a target length, with a 30-day chart and a streak. Focus mode, themes, and a choice of font, size and spacing.</li>
+  <li><strong>Shares with beta readers.</strong> Each reader gets a read-only link to the chapters the writer picks, with no account needed. A link can be changed, set to expire or revoked. Readers comment on the words they select, and their comments stay apart from the writer&rsquo;s own notes.</li>
+  <li><strong>Takes an editor&rsquo;s notes.</strong> Upload a .docx an editor marked up. Each comment becomes a note on the words it covered, and each tracked change can be accepted or rejected one at a time.</li>
+  <li><strong>Keeps your words safe.</strong> Autosave, revisions, a 30-day trash, offline writing, and export to .docx, .md, .txt, an e-book (.epub), standard manuscript format for agents, or a full backup that restores as a new book.</li>
 </ul>
         </div>
       </section>
@@ -166,8 +170,8 @@
   <li><strong>API:</strong> Python and FastAPI. Accounts, uploads, the editor and the assistant routes.</li>
   <li><strong>Worker:</strong> a Python process that claims jobs from the Postgres queue and calls the model.</li>
   <li><strong>Data:</strong> Postgres with pgvector, SQLite for local runs, schema changes as Alembic migrations.</li>
-  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own key for another provider, behind one small interface.</li>
-  <li><strong>Tests:</strong> 781 in pytest, 148 for the web app and 87 in a real browser with Playwright, all passing on December 6, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
+  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own saved setup for OpenAI, Google Gemini, Mistral, Groq, OpenRouter or any OpenAI-compatible server, behind one small interface.</li>
+  <li><strong>Tests:</strong> 869 in pytest, 153 for the web app and 87 in a real browser with Playwright, all passing on December 6, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
 </ul>
 <p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I set the rules above, test on my own book, and decide what ships. Who writes the code is in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
@@ -175,7 +179,7 @@
       <section>
         <h2>Where it is going</h2>
         <div class="body">
-<p>The bible is one document while its shape settles. It will be split into tables for entities, facts and relationships once the continuity checker needs to query them. After that: a desktop app, billing, branching stories, and writer essentials like focus mode, word goals and EPUB export.</p>
+<p>The bible is one document while its shape settles. It will be split into tables for entities, facts and relationships once the continuity checker needs to query them. The writer essentials, like focus mode, word goals, chapter status and e-book export, are built. Next come payments, a beta with the first writers, and a desktop app.</p>
 <p class="fine">The code is private while testing is under way. Screenshots will follow when the app is ready to be shown.</p>
         </div>
       </section>
