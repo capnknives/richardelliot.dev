@@ -70,7 +70,7 @@
         <h2>What it does</h2>
         <div class="body">
 <ul>
-  <li><strong>Reads the book.</strong> Write in the built-in editor or bring a book in from .docx, .md, .txt, a Scrivener project or Google Docs. It drafts the story bible: outline, characters and relationships.</li>
+  <li><strong>Reads the book.</strong> Write in the built-in editor or bring a book in from .docx, .md, .txt, a Scrivener project or Google Docs, and a .docx keeps its bold, italic, underline and strikethrough. It drafts the story bible: outline, characters and relationships.</li>
   <li><strong>Asks instead of guessing.</strong> Anything uncertain or contradictory goes to a review queue for the writer to settle.</li>
   <li><strong>Answers with quotes.</strong> Ask your book a question and the answer comes with the lines it rests on, each one clickable.</li>
   <li><strong>Checks continuity.</strong> On request, it flags where a chapter contradicts what the rest of the book says. Style underlines point out the writer&rsquo;s own habits, like repeated words and long sentences, with no AI involved, and each one can be turned off.</li>
@@ -170,8 +170,8 @@
   <li><strong>API:</strong> Python and FastAPI. Accounts, uploads, the editor and the assistant routes.</li>
   <li><strong>Worker:</strong> a Python process that claims jobs from the Postgres queue and calls the model.</li>
   <li><strong>Data:</strong> Postgres with pgvector, SQLite for local runs, schema changes as Alembic migrations.</li>
-  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own saved setup for OpenAI, Google Gemini, Mistral, Groq, OpenRouter or any OpenAI-compatible server, behind one small interface.</li>
-  <li><strong>Tests:</strong> 869 in pytest, 153 for the web app and 87 in a real browser with Playwright, all passing on December 6, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
+  <li><strong>Models:</strong> a local model through Ollama, Anthropic's API, or the writer's own saved setup for OpenAI, Google Gemini, Mistral, Groq, OpenRouter or any OpenAI-compatible server, behind one small interface. A writer with more than one setup can pick which one each feature uses.</li>
+  <li><strong>Tests:</strong> 916 in pytest, 159 for the web app and 88 in a real browser with Playwright, all passing on December 11, 2026, run by GitHub Actions on every change. A rule-based fake model lets the browser tests run the real pipeline.</li>
 </ul>
 <p>The first eight days were 36 pull requests, each with its notes in a build log: what was built, how long it took, and what broke. I set the rules above, test on my own book, and decide what ships. Who writes the code is in <a href="../how-i-work.html" data-exit="method">How I work</a>.</p>
         </div>
